@@ -1,0 +1,9 @@
+{
+  "mestrePin": "1234",
+  "jogadores": [
+    { "id": "j1", "nome": "Alexandre" },
+    { "id": "j2", "nome": "Cadu" },
+    { "id": "j3", "nome": "Kauan" },
+    { "id": "j4", "nome": "Leo" }
+  ]
+}

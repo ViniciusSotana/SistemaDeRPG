@@ -1,0 +1,237 @@
+[
+  {
+    "nome": "Benigno ",
+    "classe": "Monge",
+    "nivel": 5,
+    "raca": "Tiefling ",
+    "antecedente": "Marinheiro ",
+    "alinhamento": "Neutro ",
+    "xp": 0,
+    "atributos": {
+      "for": 10,
+      "des": 20,
+      "con": 14,
+      "int": 8,
+      "sab": 18,
+      "car": 8
+    },
+    "resistencias": {
+      "des": true,
+      "for": true
+    },
+    "pericias": {
+      "acrobacia": 1,
+      "intuicao": 1,
+      "percepcao": 1,
+      "atletismo": 1,
+      "atuacao": 1
+    },
+    "ca": 19,
+    "deslocamento": "12 m",
+    "pvMax": 33,
+    "pvAtual": 33,
+    "pvTemp": 0,
+    "dadosVida": "5d8",
+    "inspiracao": true,
+    "magiasConhecidas": [
+      "burning-hands",
+      "thaumaturgy",
+      "darkness"
+    ],
+    "magiasPreparadas": [],
+    "mortes": {
+      "sucessos": 0,
+      "falhas": 0
+    },
+    "ataques": [],
+    "moedas": {
+      "pc": 0,
+      "pp": 0,
+      "pe": 0,
+      "po": 0,
+      "pl": 0
+    },
+    "idiomas": "",
+    "equipamento": "",
+    "magias": "",
+    "caracteristicas": "",
+    "personalidade": "",
+    "ideais": "",
+    "vinculos": "",
+    "defeitos": "",
+    "historia": "",
+    "dono": "j1",
+    "id": "f3fd17091e06",
+    "criadoEm": "2026-11-14T18:49:28.319Z",
+    "atualizadoEm": "2026-11-23T23:55:07.955Z",
+    "dvTipo": 8,
+    "dvTotal": 5,
+    "dvAtuais": 5,
+    "concentracao": "",
+    "exaustao": 0,
+    "condicoes": [],
+    "imagem": "/api/imagens/36beb9db8824a5ad.webp",
+    "habilidades": [
+      {
+        "id": "qix2wa",
+        "nome": "Pontos de KI",
+        "max": 5,
+        "usados": 0,
+        "recarga": "curto"
+      }
+    ]
+  },
+  {
+    "nome": "Teste",
+    "classe": "",
+    "nivel": 1,
+    "raca": "",
+    "antecedente": "",
+    "alinhamento": "",
+    "xp": 0,
+    "atributos": {
+      "for": 10,
+      "des": 10,
+      "con": 10,
+      "int": 10,
+      "sab": 10,
+      "car": 10
+    },
+    "resistencias": {},
+    "pericias": {
+      "acrobacia": 2
+    },
+    "ca": 10,
+    "deslocamento": "9 m",
+    "pvMax": 10,
+    "pvAtual": 10,
+    "pvTemp": 0,
+    "dadosVida": "1d8",
+    "inspiracao": false,
+    "magiasConhecidas": [],
+    "magiasPreparadas": [],
+    "mortes": {
+      "sucessos": 0,
+      "falhas": 0
+    },
+    "ataques": [],
+    "moedas": {
+      "pc": 0,
+      "pp": 0,
+      "pe": 0,
+      "po": 0,
+      "pl": 0
+    },
+    "idiomas": "",
+    "equipamento": "",
+    "magias": "",
+    "caracteristicas": "",
+    "personalidade": "",
+    "ideais": "",
+    "vinculos": "",
+    "defeitos": "",
+    "historia": "",
+    "dono": "j2",
+    "id": "1c16101d3266",
+    "criadoEm": "2026-11-14T19:02:58.013Z",
+    "atualizadoEm": "2026-11-23T23:29:36.386Z"
+  },
+  {
+    "nome": "Novo personagem",
+    "dono": "",
+    "classe": "Druida",
+    "nivel": 5,
+    "raca": "",
+    "antecedente": "",
+    "alinhamento": "",
+    "xp": 0,
+    "atributos": {
+      "for": 10,
+      "des": 10,
+      "con": 10,
+      "int": 10,
+      "sab": 10,
+      "car": 10
+    },
+    "resistencias": {},
+    "pericias": {},
+    "ca": 10,
+    "deslocamento": "9 m",
+    "pvMax": 10,
+    "pvAtual": 10,
+    "pvTemp": 0,
+    "dadosVida": "1d8",
+    "dvTipo": 8,
+    "dvTotal": 1,
+    "dvAtuais": 1,
+    "inspiracao": false,
+    "condicoes": [],
+    "exaustao": 0,
+    "espacos": {
+      "1": {
+        "max": 4,
+        "usados": 0
+      },
+      "2": {
+        "max": 3,
+        "usados": 0
+      },
+      "3": {
+        "max": 2,
+        "usados": 0
+      },
+      "4": {
+        "max": 0,
+        "usados": 0
+      },
+      "5": {
+        "max": 0,
+        "usados": 0
+      },
+      "6": {
+        "max": 0,
+        "usados": 0
+      },
+      "7": {
+        "max": 0,
+        "usados": 0
+      },
+      "8": {
+        "max": 0,
+        "usados": 0
+      },
+      "9": {
+        "max": 0,
+        "usados": 0
+      }
+    },
+    "concentracao": "",
+    "habilidades": [],
+    "magiasConhecidas": [],
+    "magiasPreparadas": [],
+    "mortes": {
+      "sucessos": 0,
+      "falhas": 0
+    },
+    "ataques": [],
+    "moedas": {
+      "pc": 0,
+      "pp": 0,
+      "pe": 0,
+      "po": 0,
+      "pl": 0
+    },
+    "idiomas": "",
+    "equipamento": "",
+    "magias": "",
+    "caracteristicas": "",
+    "personalidade": "",
+    "ideais": "",
+    "vinculos": "",
+    "defeitos": "",
+    "historia": "",
+    "id": "fe133a593360",
+    "criadoEm": "2026-11-23T22:46:59.812Z",
+    "atualizadoEm": "2026-11-23T22:50:58.684Z"
+  }
+]

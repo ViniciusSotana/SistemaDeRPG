@@ -1,0 +1,564 @@
+[
+{
+"id": "wolf",
+"nome": "Lobo",
+"plural": "Lobos",
+"en": "Wolf",
+"amb": [
+"dia",
+"noite",
+"vila"
+],
+"cr": 0.25,
+"xp": 50,
+"pv": 11,
+"ca": 13,
+"des": 2
+},
+{
+"id": "dire-wolf",
+"nome": "Lobo atroz",
+"plural": "Lobos atrozes",
+"en": "Dire Wolf",
+"amb": [
+"dia",
+"noite",
+"vila"
+],
+"cr": 1,
+"xp": 200,
+"pv": 37,
+"ca": 14,
+"des": 2
+},
+{
+"id": "swarm-of-bats",
+"nome": "Enxame de morcegos",
+"plural": "Enxames de morcegos",
+"en": "Swarm of Bats",
+"amb": [
+"dia",
+"noite",
+"castelo",
+"cripta"
+],
+"cr": 0.25,
+"xp": 50,
+"pv": 22,
+"ca": 12,
+"des": 2
+},
+{
+"id": "swarm-of-ravens",
+"nome": "Enxame de corvos",
+"plural": "Enxames de corvos",
+"en": "Swarm of Ravens",
+"amb": [
+"dia",
+"noite",
+"vila"
+],
+"cr": 0.25,
+"xp": 50,
+"pv": 24,
+"ca": 12,
+"des": 2
+},
+{
+"id": "giant-spider",
+"nome": "Aranha gigante",
+"plural": "Aranhas gigantes",
+"en": "Giant Spider",
+"amb": [
+"dia",
+"noite",
+"castelo",
+"cripta"
+],
+"cr": 1,
+"xp": 200,
+"pv": 26,
+"ca": 14,
+"des": 3
+},
+{
+"id": "swarm-of-rats",
+"nome": "Enxame de ratos",
+"plural": "Enxames de ratos",
+"en": "Swarm of Rats",
+"amb": [
+"vila",
+"castelo",
+"cripta"
+],
+"cr": 0.25,
+"xp": 50,
+"pv": 24,
+"ca": 10,
+"des": 0
+},
+{
+"id": "commoner",
+"nome": "Plebeu",
+"plural": "Plebeus",
+"en": "Commoner",
+"amb": [
+"dia",
+"vila"
+],
+"cr": 0,
+"xp": 10,
+"pv": 4,
+"ca": 10,
+"des": 0
+},
+{
+"id": "scout",
+"nome": "Batedor",
+"plural": "Batedores",
+"en": "Scout",
+"amb": [
+"dia",
+"noite"
+],
+"cr": 0.5,
+"xp": 100,
+"pv": 16,
+"ca": 13,
+"des": 2
+},
+{
+"id": "bandit",
+"nome": "Bandido",
+"plural": "Bandidos",
+"en": "Bandit",
+"amb": [
+"dia",
+"noite",
+"vila"
+],
+"cr": 0.125,
+"xp": 25,
+"pv": 11,
+"ca": 12,
+"des": 1
+},
+{
+"id": "thug",
+"nome": "Capanga",
+"plural": "Capangas",
+"en": "Thug",
+"amb": [
+"dia",
+"noite",
+"vila",
+"castelo"
+],
+"cr": 0.5,
+"xp": 100,
+"pv": 32,
+"ca": 11,
+"des": 0
+},
+{
+"id": "cultist",
+"nome": "Cultista",
+"plural": "Cultistas",
+"en": "Cultist",
+"amb": [
+"noite",
+"vila",
+"castelo",
+"cripta"
+],
+"cr": 0.125,
+"xp": 25,
+"pv": 9,
+"ca": 12,
+"des": 1
+},
+{
+"id": "guard",
+"nome": "Guarda",
+"plural": "Guardas",
+"en": "Guard",
+"amb": [
+"vila",
+"castelo"
+],
+"cr": 0.125,
+"xp": 25,
+"pv": 11,
+"ca": 16,
+"des": 1
+},
+{
+"id": "berserker",
+"nome": "Furioso",
+"plural": "Furiosos",
+"en": "Berserker",
+"amb": [
+"dia",
+"noite"
+],
+"cr": 2,
+"xp": 450,
+"pv": 67,
+"ca": 13,
+"des": 1
+},
+{
+"id": "druid",
+"nome": "Druida",
+"plural": "Druidas",
+"en": "Druid",
+"amb": [
+"dia",
+"noite"
+],
+"cr": 2,
+"xp": 450,
+"pv": 27,
+"ca": 11,
+"des": 1
+},
+{
+"id": "priest",
+"nome": "Sacerdote",
+"plural": "Sacerdotes",
+"en": "Priest",
+"amb": [
+"vila",
+"castelo"
+],
+"cr": 2,
+"xp": 450,
+"pv": 27,
+"ca": 13,
+"des": 0
+},
+{
+"id": "zombie",
+"nome": "Zumbi",
+"plural": "Zumbis",
+"en": "Zombie",
+"amb": [
+"noite",
+"castelo",
+"cripta",
+"vila"
+],
+"cr": 0.25,
+"xp": 50,
+"pv": 22,
+"ca": 8,
+"des": -2
+},
+{
+"id": "skeleton",
+"nome": "Esqueleto",
+"plural": "Esqueletos",
+"en": "Skeleton",
+"amb": [
+"noite",
+"castelo",
+"cripta"
+],
+"cr": 0.25,
+"xp": 50,
+"pv": 13,
+"ca": 13,
+"des": 2
+},
+{
+"id": "warhorse-skeleton",
+"nome": "Cavalo de guerra esquelético",
+"plural": "Cavalos de guerra esqueléticos",
+"en": "Warhorse Skeleton",
+"amb": [
+"dia",
+"noite"
+],
+"cr": 0.5,
+"xp": 100,
+"pv": 22,
+"ca": 13,
+"des": 1
+},
+{
+"id": "ghoul",
+"nome": "Carniçal",
+"plural": "Carniçais",
+"en": "Ghoul",
+"amb": [
+"noite",
+"castelo",
+"cripta"
+],
+"cr": 1,
+"xp": 200,
+"pv": 22,
+"ca": 12,
+"des": 2
+},
+{
+"id": "specter",
+"nome": "Espectro",
+"plural": "Espectros",
+"en": "Specter",
+"amb": [
+"noite",
+"castelo",
+"cripta",
+"vila"
+],
+"cr": 1,
+"xp": 200,
+"pv": 22,
+"ca": 12,
+"des": 2
+},
+{
+"id": "ghost",
+"nome": "Fantasma",
+"plural": "Fantasmas",
+"en": "Ghost",
+"amb": [
+"noite",
+"castelo",
+"cripta",
+"vila"
+],
+"cr": 4,
+"xp": 1100,
+"pv": 45,
+"ca": 11,
+"des": 1
+},
+{
+"id": "shadow",
+"nome": "Sombra",
+"plural": "Sombras",
+"en": "Shadow",
+"amb": [
+"noite",
+"castelo",
+"cripta"
+],
+"cr": 0.5,
+"xp": 100,
+"pv": 16,
+"ca": 12,
+"des": 2
+},
+{
+"id": "vampire-spawn",
+"nome": "Cria vampírica",
+"plural": "Crias vampíricas",
+"en": "Vampire Spawn",
+"amb": [
+"noite",
+"castelo",
+"cripta",
+"vila"
+],
+"cr": 5,
+"xp": 1800,
+"pv": 82,
+"ca": 15,
+"des": 3
+},
+{
+"id": "gargoyle",
+"nome": "Gárgula",
+"plural": "Gárgulas",
+"en": "Gargoyle",
+"amb": [
+"castelo"
+],
+"cr": 2,
+"xp": 450,
+"pv": 52,
+"ca": 15,
+"des": 0
+},
+{
+"id": "animated-armor",
+"nome": "Armadura animada",
+"plural": "Armaduras animadas",
+"en": "Animated Armor",
+"amb": [
+"castelo"
+],
+"cr": 1,
+"xp": 200,
+"pv": 33,
+"ca": 18,
+"des": 0
+},
+{
+"id": "flying-sword",
+"nome": "Espada voadora",
+"plural": "Espadas voadoras",
+"en": "Flying Sword",
+"amb": [
+"castelo"
+],
+"cr": 0.25,
+"xp": 50,
+"pv": 17,
+"ca": 17,
+"des": 2
+},
+{
+"id": "will-o-wisp",
+"nome": "Fogo-fátuo",
+"plural": "Fogos-fátuos",
+"en": "Will-o'-Wisp",
+"amb": [
+"noite"
+],
+"cr": 2,
+"xp": 450,
+"pv": 22,
+"ca": 19,
+"des": 9
+},
+{
+"id": "night-hag",
+"nome": "Bruxa da noite",
+"plural": "Bruxas da noite",
+"en": "Night Hag",
+"amb": [
+"noite",
+"castelo"
+],
+"cr": 5,
+"xp": 1800,
+"pv": 112,
+"ca": 17,
+"des": 2
+},
+{
+"id": "werewolf",
+"nome": "Lobisomem",
+"plural": "Lobisomens",
+"en": "",
+"amb": [
+"dia",
+"noite",
+"vila"
+],
+"cr": 3,
+"xp": 700,
+"pv": 58,
+"ca": 11,
+"des": 1
+},
+{
+"id": "wereraven",
+"nome": "Homem-corvo",
+"plural": "Homens-corvo",
+"en": "",
+"amb": [
+"dia",
+"noite"
+],
+"cr": 2,
+"xp": 450,
+"pv": 31,
+"ca": 12,
+"des": 2
+},
+{
+"id": "needle-blight",
+"nome": "Espeto infectado",
+"plural": "Espetos infectados",
+"en": "",
+"amb": [
+"dia",
+"noite"
+],
+"cr": 0.25,
+"xp": 50,
+"pv": 11,
+"ca": 12,
+"des": 1
+},
+{
+"id": "twig-blight",
+"nome": "Galho infectado",
+"plural": "Galhos infectados",
+"en": "",
+"amb": [
+"dia",
+"noite"
+],
+"cr": 0.125,
+"xp": 25,
+"pv": 4,
+"ca": 13,
+"des": 1
+},
+{
+"id": "vine-blight",
+"nome": "Vinha infectada",
+"plural": "Vinhas infectadas",
+"en": "",
+"amb": [
+"dia",
+"noite"
+],
+"cr": 0.5,
+"xp": 100,
+"pv": 26,
+"ca": 12,
+"des": -1
+},
+{
+"id": "scarecrow",
+"nome": "Espantalho",
+"plural": "Espantalhos",
+"en": "",
+"amb": [
+"dia",
+"noite"
+],
+"cr": 1,
+"xp": 200,
+"pv": 36,
+"ca": 11,
+"des": 0
+},
+{
+"id": "revenant",
+"nome": "Ressurgido",
+"plural": "Ressurgidos",
+"en": "",
+"amb": [
+"dia",
+"noite"
+],
+"cr": 5,
+"xp": 1800,
+"pv": 136,
+"ca": 13,
+"des": 2
+},
+{
+"id": "strahd-zombie",
+"nome": "Zumbi de Strahd",
+"plural": "Zumbis de Strahd",
+"en": "",
+"amb": [
+"noite",
+"castelo",
+"cripta"
+],
+"cr": 1,
+"xp": 200,
+"pv": 22,
+"ca": 8,
+"des": -2
+}
+]
