@@ -1,12 +1,7 @@
 import { cookies } from "next/headers";
-import fs from "fs";
-import path from "path";
+import { lerConfig, lerJson, erro } from "../../../lib/servidor";
 
 export const dynamic = "force-dynamic";
-
-function lerConfig() {
-  return JSON.parse(fs.readFileSync(path.join(process.cwd(), "config.json"), "utf8"));
-}
 
 export async function GET() {
   const valor = cookies().get("sessao")?.value;
@@ -17,14 +12,16 @@ export async function GET() {
 }
 
 export async function POST(req) {
-  const { quem, pin } = await req.json();
+  const corpo = await lerJson(req);
+  if (!corpo) return erro("JSON inválido", 400);
+  const { quem, pin } = corpo;
   const cfg = lerConfig();
   if (quem === "mestre") {
     if (String(pin) !== String(cfg.mestrePin)) {
-      return Response.json({ erro: "PIN incorreto" }, { status: 401 });
+      return erro("PIN incorreto", 401);
     }
   } else if (!cfg.jogadores.some((j) => j.id === quem)) {
-    return Response.json({ erro: "Jogador desconhecido" }, { status: 400 });
+    return erro("Jogador desconhecido", 400);
   }
   cookies().set("sessao", quem, {
     httpOnly: true,

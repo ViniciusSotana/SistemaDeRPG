@@ -1,0 +1,107 @@
+/* =====================================================================
+   TOKENS — Paletas dos 5 temas, cores semânticas (WCAG AA), fontes e z-index
+   ===================================================================== */
+:root {
+  --ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fonte-titulo: var(--font-titulo), "Grenze Gotisch", Georgia, serif;
+  --fonte-texto: var(--font-texto), "Alegreya", Georgia, "Times New Roman", serif;
+  --raio: 8px;
+  --raio-grande: 14px;
+  --topo-altura: 56px;
+  --nav-altura: 0px;
+  --seguro-topo: env(safe-area-inset-top, 0px);
+  --seguro-baixo: env(safe-area-inset-bottom, 0px);
+
+  /* Escala estrita de camadas (z-index) */
+  --z-sticky: 20;
+  --z-nav: 30;
+  --z-flutuante: 40;
+  --z-sheet: 60;
+  --z-dropdown: 70;
+  --z-toast: 80;
+}
+
+/* Strahd — vinho, veludo e ouro velho */
+:root, [data-tema="strahd"] {
+  --fundo: #14080c; --fundo-2: #220d14; --painel: #24111a; --painel-2: #2f1621;
+  --borda: #542332; --destaque: #9e1b32; --destaque-texto: #fff3f0;
+  --ouro: #d4af64; --texto: #ecdfcc; --suave: #b39d85;
+  --brilho: rgba(212, 175, 100, .28); --brilho-intenso: rgba(212, 175, 100, .55);
+  --sombra: rgba(0, 0, 0, .55); --ruido-opacidade: .045;
+  --sucesso: #6dd487; --sucesso-fundo: rgba(109, 212, 135, .14);
+  --alerta: #e8b84b; --alerta-fundo: rgba(232, 184, 75, .14);
+  --perigo: #ff7a7a; --perigo-fundo: rgba(255, 122, 122, .14);
+  --magia: #b892ff; --magia-fundo: rgba(184, 146, 255, .15);
+  --critico: #ffd666;
+  --cena: radial-gradient(ellipse 90% 60% at 50% -10%, #3d1220 0%, transparent 70%),
+          radial-gradient(ellipse 60% 40% at 100% 100%, #2a0c15 0%, transparent 70%);
+  --dado-corpo: #5c0f1f; --dado-face: #9e1b32; --dado-linha: #d4af64; --dado-numero: #f3e6c8;
+}
+
+/* Névoa de Baróvia — ardósia fria, névoa que passa */
+[data-tema="nevoa"] {
+  --fundo: #0d1317; --fundo-2: #141d23; --painel: #172128; --painel-2: #1e2b33;
+  --borda: #344a58; --destaque: #4f7686; --destaque-texto: #f0f6f8;
+  --ouro: #c2d2d9; --texto: #dbe5e9; --suave: #90a6b0;
+  --brilho: rgba(162, 196, 212, .25); --brilho-intenso: rgba(194, 210, 217, .50);
+  --sombra: rgba(0, 0, 0, .6); --ruido-opacidade: .04;
+  --sucesso: #74cfa0; --sucesso-fundo: rgba(116, 207, 160, .14);
+  --alerta: #e0bc66; --alerta-fundo: rgba(224, 188, 102, .14);
+  --perigo: #ff8585; --perigo-fundo: rgba(255, 133, 133, .14);
+  --magia: #8ec5fc; --magia-fundo: rgba(142, 197, 252, .15);
+  --critico: #e8f4ff;
+  --cena: radial-gradient(ellipse 80% 50% at 50% 0%, #22323b 0%, transparent 70%);
+  --dado-corpo: #24343d; --dado-face: #4f7686; --dado-linha: #c9d6dc; --dado-numero: #f0f6f8;
+}
+
+/* Pergaminho — papel envelhecido, tinta sépia e rubricas vermelhas (contraste AA corrigido) */
+[data-tema="pergaminho"] {
+  --fundo: #e6d7b6; --fundo-2: #dccaa2; --painel: #f2e7cc; --painel-2: #ebdcba;
+  --borda: #a68656; --destaque: #8a1c1c; --destaque-texto: #fff7e8;
+  --ouro: #5e3e12; --texto: #241a10; --suave: #574630;
+  --brilho: rgba(138, 28, 28, .18); --brilho-intenso: rgba(138, 28, 28, .35);
+  --sombra: rgba(70, 45, 15, .25); --ruido-opacidade: .08;
+  --sucesso: #1f6332; --sucesso-fundo: rgba(31, 99, 50, .12);
+  --alerta: #855100; --alerta-fundo: rgba(133, 81, 0, .12);
+  --perigo: #9e1919; --perigo-fundo: rgba(158, 25, 25, .11);
+  --magia: #5b2b91; --magia-fundo: rgba(91, 43, 145, .11);
+  --critico: #8f5c00;
+  --cena: radial-gradient(ellipse 70% 50% at 50% 0%, #f3e8cd 0%, transparent 70%),
+          radial-gradient(ellipse 100% 70% at 50% 120%, #c9b183 0%, transparent 70%);
+  --dado-corpo: #c9ad7a; --dado-face: #8a1c1c; --dado-linha: #3d2a14; --dado-numero: #fff7e8;
+  --fonte-texto: var(--font-pergaminho), "IM Fell English", var(--font-texto), "Alegreya", Georgia, serif;
+}
+
+/* Floresta Svalich — musgo e pinheiro */
+[data-tema="floresta"] {
+  --fundo: #0b120d; --fundo-2: #111c14; --painel: #15221a; --painel-2: #1b2c21;
+  --borda: #314d3a; --destaque: #3f7a4f; --destaque-texto: #f1f7ec;
+  --ouro: #c9c47e; --texto: #dfe6d6; --suave: #96ad98;
+  --brilho: rgba(176, 196, 120, .26); --brilho-intenso: rgba(201, 196, 126, .48);
+  --sombra: rgba(0, 0, 0, .6); --ruido-opacidade: .045;
+  --sucesso: #79d68b; --sucesso-fundo: rgba(121, 214, 139, .14);
+  --alerta: #e2bd59; --alerta-fundo: rgba(226, 189, 89, .14);
+  --perigo: #ff8080; --perigo-fundo: rgba(255, 128, 128, .14);
+  --magia: #9ad4c9; --magia-fundo: rgba(154, 212, 201, .14);
+  --critico: #e8e48b;
+  --cena: radial-gradient(ellipse 90% 60% at 20% -10%, #1f3a27 0%, transparent 70%),
+          radial-gradient(ellipse 60% 40% at 90% 110%, #18301f 0%, transparent 70%);
+  --dado-corpo: #1f3a27; --dado-face: #3f7a4f; --dado-linha: #c9c47e; --dado-numero: #f1f7ec;
+}
+
+/* Templo Âmbar — pedra escura iluminada por âmbar (contraste corrigido) */
+[data-tema="ambar"] {
+  --fundo: #120b05; --fundo-2: #1d1208; --painel: #22160a; --painel-2: #2c1d0e;
+  --borda: #734d1d; --destaque: #d4821f; --destaque-texto: #160c03;
+  --ouro: #f2c66d; --texto: #f4e6cc; --suave: #c4a678;
+  --brilho: rgba(242, 182, 76, .32); --brilho-intenso: rgba(242, 198, 109, .62);
+  --sombra: rgba(0, 0, 0, .65); --ruido-opacidade: .045;
+  --sucesso: #7bd47f; --sucesso-fundo: rgba(123, 212, 127, .14);
+  --alerta: #f5b942; --alerta-fundo: rgba(245, 185, 66, .14);
+  --perigo: #ff7b6e; --perigo-fundo: rgba(255, 123, 110, .14);
+  --magia: #d89eff; --magia-fundo: rgba(216, 158, 255, .15);
+  --critico: #ffe082;
+  --cena: radial-gradient(ellipse 70% 50% at 50% -5%, #4a2a0a 0%, transparent 70%),
+          radial-gradient(circle at 85% 90%, #3a2108 0%, transparent 45%);
+  --dado-corpo: #6b3f0e; --dado-face: #d4821f; --dado-linha: #f7d58d; --dado-numero: #160c03;
+}

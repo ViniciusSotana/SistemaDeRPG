@@ -1,7 +1,7 @@
 "use client";
 // Tela genérica de "lista + janela de edição", usada por NPCs, Locais, Itens e Anotações.
 // Cada tela só descreve seus campos; a lógica de buscar, criar, editar e apagar fica aqui.
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Topo from "./Topo";
 import ImagemCampo from "./ImagemCampo";
 import { api, useColecao, useJogadores, useSessao } from "../lib/cliente";
@@ -31,16 +31,21 @@ export default function Catalogo({
   const [escolhas, setEscolhas] = useState({}); // valores escolhidos nos filtros
   const [secao, setSecao] = useState(null); // seção aberta (modo navegarPorGrupo)
 
+  const termo = busca.trim().toLowerCase();
+  const camposBusca = useMemo(
+    () => [campoTitulo, ...campos.filter((c) => !c.soMestre || sessao?.mestre).map((c) => c.chave)],
+    [campoTitulo, campos, sessao?.mestre]
+  );
+  const lista = useMemo(() => (itens || [])
+    .filter((i) => !termo || camposBusca.some((ch) => String(i[ch] ?? "").toLowerCase().includes(termo)))
+    .filter((i) => filtros.every((f) => !escolhas[f.chave] || i[f.chave] === escolhas[f.chave]))
+    .filter((i) => !escolhas._vis || (escolhas._vis === "sim") === !!i.visivel)
+    .sort(ordenar), [itens, termo, camposBusca, filtros, escolhas, ordenar]);
+
   if (!sessao) return <main className="centro"><p className="suave">Carregando…</p></main>;
 
   const nomeJogador = (id) => jogadores.find((j) => j.id === id)?.nome || "";
-  const termo = busca.trim().toLowerCase();
   const temVisivel = campos.some((c) => c.chave === "visivel");
-  const lista = (itens || [])
-    .filter((i) => !termo || JSON.stringify(i).toLowerCase().includes(termo))
-    .filter((i) => filtros.every((f) => !escolhas[f.chave] || i[f.chave] === escolhas[f.chave]))
-    .filter((i) => !escolhas._vis || (escolhas._vis === "sim") === !!i.visivel)
-    .sort(ordenar);
   // Opções de cada filtro: as fixas (se informadas) ou os valores que existem na lista.
   const opcoesDe = (f) => f.opcoes || [...new Set((itens || []).map((i) => i[f.chave]).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), "pt-BR"));
   const escolher = (chave, valor) => setEscolhas((e) => ({ ...e, [chave]: valor }));

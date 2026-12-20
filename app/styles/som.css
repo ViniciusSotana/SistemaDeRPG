@@ -1,0 +1,308 @@
+/* =====================================================================
+   CONSOLE DE SOM — Estúdio Dark Fantasy (Faders dourados, VU, Pads MPC)
+   ===================================================================== */
+.som-console { max-width: 1200px; }
+
+/* Barra Master de Transmissão */
+.som-master-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem;
+  padding: .85rem 1.1rem; margin-bottom: 1rem; border-radius: var(--raio-grande);
+  background: linear-gradient(180deg, var(--painel-2), var(--painel));
+  border: 1px solid var(--ouro); box-shadow: 0 8px 28px var(--sombra), 0 0 18px var(--brilho);
+}
+.som-status { display: flex; align-items: center; gap: .6rem; }
+.som-led {
+  width: 11px; height: 11px; border-radius: 50%; background: var(--suave);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--suave) 25%, transparent);
+}
+.som-led.is-live {
+  background: var(--sucesso);
+  box-shadow: 0 0 12px var(--sucesso), 0 0 0 3px var(--sucesso-fundo);
+  animation: pulso-runico 1.4s infinite;
+}
+.som-led.is-mudo { background: var(--perigo); box-shadow: 0 0 10px var(--perigo); }
+.som-status-txt { display: flex; flex-direction: column; line-height: 1.15; }
+.som-status-txt strong { font-family: var(--fonte-titulo); font-size: 1.1rem; color: var(--ouro); letter-spacing: .03em; }
+.som-status-txt small { color: var(--suave); font-size: .78rem; }
+
+.som-master-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.som-modo-toggle {
+  display: inline-flex; padding: 3px; border-radius: 999px;
+  background: var(--fundo); border: 1px solid var(--borda);
+}
+.som-modo-toggle button {
+  padding: .35rem .75rem; border-radius: 999px; border: 0; cursor: pointer;
+  background: transparent; color: var(--suave); font: inherit; font-size: .82rem; font-weight: 600;
+}
+.som-modo-toggle button.ativo {
+  background: var(--destaque); color: var(--destaque-texto);
+}
+
+/* Fader / Slider Dourado Customizado */
+.som-fader {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer;
+}
+.som-fader::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--ouro) 0%, var(--ouro) var(--vol, 50%), var(--fundo) var(--vol, 50%), var(--fundo) 100%);
+  border: 1px solid var(--borda);
+}
+.som-fader::-moz-range-track {
+  height: 6px; border-radius: 999px; background: var(--fundo); border: 1px solid var(--borda);
+}
+.som-fader::-moz-range-progress {
+  height: 6px; border-radius: 999px; background: var(--ouro);
+}
+.som-fader::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 20px; margin-top: -8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2c6, var(--ouro));
+  border: 2px solid var(--fundo); box-shadow: 0 0 10px var(--brilho-intenso), 0 2px 5px rgba(0,0,0,.6);
+}
+.som-fader::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2c6, var(--ouro));
+  border: 2px solid var(--fundo); box-shadow: 0 0 10px var(--brilho-intenso);
+}
+
+/* Deck de Cenas (1 toque) */
+.som-cenas { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: .65rem; }
+.som-cena {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .3rem;
+  padding: .85rem .95rem; border-radius: var(--raio-grande); cursor: pointer; text-align: left;
+  background: linear-gradient(160deg, var(--painel-2), var(--fundo));
+  border: 1px solid var(--borda); color: var(--texto); font: inherit;
+  transition: border-color .18s, transform .12s, box-shadow .2s;
+}
+.som-cena:hover { border-color: var(--ouro); transform: translateY(-1px); }
+.som-cena.is-ativa {
+  border-color: var(--ouro);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--destaque) 28%, var(--painel-2)), var(--painel));
+  box-shadow: 0 0 20px var(--brilho-intenso), inset 0 1px 0 rgba(255, 240, 200, .2);
+}
+.som-cena-topo { width: 100%; display: flex; justify-content: space-between; align-items: center; color: var(--ouro); }
+.som-cena strong { font-family: var(--fonte-titulo); font-size: 1.15rem; color: var(--ouro); line-height: 1.1; }
+.som-cena small { color: var(--suave); font-size: .76rem; }
+
+.som-vu { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.som-vu i { width: 3px; height: 100%; background: var(--ouro); border-radius: 2px; transform-origin: bottom; animation: onda-som 1.0s ease-in-out infinite; }
+.som-vu i:nth-child(2) { animation-delay: .22s; }
+.som-vu i:nth-child(3) { animation-delay: .45s; }
+
+/* Soundboard de 12 Pads One-Shot (estilo MPC gótico) */
+.som-pads { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: .55rem; }
+.som-pad {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem;
+  min-height: 82px; padding: .6rem .5rem; border-radius: var(--raio-grande); cursor: pointer;
+  background: radial-gradient(circle at 50% 25%, var(--painel-2), var(--fundo));
+  border: 1px solid var(--borda); color: var(--texto); font: inherit;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 3px 0 rgba(0,0,0,.35);
+  transition: transform .08s, border-color .15s, box-shadow .15s;
+}
+.som-pad:hover { border-color: var(--ouro); color: var(--ouro); }
+.som-pad:active, .som-pad.is-flash {
+  transform: translateY(2px);
+  border-color: var(--critico);
+  color: var(--critico);
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--destaque) 45%, var(--painel-2)), var(--fundo));
+  box-shadow: 0 0 22px var(--brilho-intenso), inset 0 0 14px var(--brilho);
+}
+.som-pad span { font-size: .82rem; font-weight: 600; text-align: center; line-height: 1.15; }
+.som-pad small { font-size: .65rem; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
+
+/* Mixer de Camadas em Loop */
+.som-mixer { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .6rem; }
+.som-canal {
+  display: flex; flex-direction: column; gap: .45rem; padding: .75rem .85rem;
+  border-radius: var(--raio-grande); background: var(--fundo); border: 1px solid var(--borda);
+  transition: border-color .2s, box-shadow .2s;
+}
+.som-canal.is-ativa {
+  border-color: var(--ouro);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ouro) 8%, var(--painel)), var(--fundo));
+  box-shadow: 0 0 14px var(--brilho);
+}
+.som-canal-topo { display: flex; align-items: center; gap: .5rem; }
+.som-canal-btn {
+  flex: 1; display: flex; align-items: center; gap: .55rem; min-height: 40px; padding: .3rem .65rem;
+  border-radius: var(--raio); border: 1px solid var(--borda); background: var(--painel);
+  color: var(--texto); font: inherit; font-weight: 600; cursor: pointer; text-align: left;
+}
+.som-canal.is-ativa .som-canal-btn {
+  background: var(--destaque); border-color: var(--ouro); color: var(--destaque-texto);
+}
+.som-canal-fader { display: flex; align-items: center; gap: .6rem; }
+.som-pct { min-width: 38px; text-align: right; font-variant-numeric: tabular-nums; font-size: .8rem; color: var(--ouro); font-weight: 700; }
+
+/* Painel compacto de Playlist */
+.som-playlist-box { display: flex; flex-direction: column; gap: .6rem; }
+.playlist-embed { width: 100%; height: 210px; border: 1px solid var(--ouro); border-radius: var(--raio); background: var(--fundo); }
+
+@media (max-width: 720px) {
+  .som-master-bar { flex-direction: column; align-items: stretch; }
+  .som-master-acoes { justify-content: space-between; }
+  .som-cenas { grid-template-columns: repeat(2, 1fr); }
+  .som-pads { grid-template-columns: repeat(3, 1fr); }
+  .som-mixer { grid-template-columns: 1fr; }
+}
+
+/* ---------- Soundboard Modal (Alt+S) & Escudo 5e ---------- */
+.sb-modal { display: flex; flex-direction: column; gap: .6rem; }
+.sb-topo { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.sb-cenas { display: flex; flex-wrap: wrap; gap: .35rem; }
+.sb-pads { max-height: 46vh; overflow-y: auto; padding-right: 2px; }
+.escudo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+@media (max-width: 720px) { .escudo-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Economia de Turno na Ficha ---------- */
+.economia-turno {
+  display: flex; align-items: center; justify-content: space-between; gap: .4rem; flex-wrap: wrap;
+  padding: .5rem .65rem; border-radius: var(--raio); background: var(--painel); border: 1px solid var(--borda);
+}
+.economia-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.eco-btn {
+  min-height: 36px; padding: .25rem .65rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--ouro); background: color-mix(in srgb, var(--ouro) 14%, var(--fundo));
+  color: var(--ouro); font: inherit; font-size: .8rem; font-weight: 600;
+}
+.eco-btn.gasto {
+  border-color: var(--borda); background: transparent; color: var(--suave);
+  text-decoration: line-through; opacity: .55;
+}
+
+/* ---------- Grade Tática no Mapa (proporcional) ---------- */
+.mapa-grade {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 240, 200, .24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 240, 200, .24) 1px, transparent 1px);
+  background-size: calc(100% / 24) calc(100% / 24);
+}
+.pins-lista { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.pin-item {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .55rem;
+  border-radius: 999px; background: var(--painel); border: 1px solid var(--borda); font-size: .8rem;
+}
+.pin-item.oculto { border-style: dashed; opacity: .75; }
+
+/* ---------- Relógios de Tensão ---------- */
+.relogios-barra { margin-bottom: .65rem; }
+.relogios-lista { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.relogio-card {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .65rem .35rem .4rem;
+  border-radius: var(--raio); background: var(--painel); border: 1px solid var(--borda);
+}
+.relogio-card.is-cheio { border-color: var(--critico); box-shadow: 0 0 14px color-mix(in srgb, var(--critico) 35%, transparent); }
+.relogio-card.is-oculto { border-style: dashed; opacity: .72; }
+.relogio-btn { background: none; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.relogio-btn:disabled { cursor: default; }
+.relogio-info { display: flex; flex-direction: column; line-height: 1.15; gap: 2px; }
+.relogio-info strong { font-size: .82rem; }
+.relogio-info small { font-size: .72rem; color: var(--suave); }
+.relogio-acoes { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+.relogio-acoes button {
+  min-width: 22px; min-height: 22px; border-radius: 5px; border: 1px solid var(--borda);
+  background: var(--fundo); color: var(--texto); font-size: .75rem; cursor: pointer;
+  display: inline-grid; place-items: center; padding: 0 4px;
+}
+
+/* ---------- YouTube Downloader Card & Master Boost ---------- */
+.som-yt-box {
+  display: flex; flex-direction: column; gap: .55rem; padding: .85rem;
+  border-radius: var(--raio); background: color-mix(in srgb, var(--painel) 92%, var(--ouro) 6%);
+  border: 1px solid var(--ouro);
+}
+.som-yt-grid { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.som-master-vol { display: flex; align-items: center; gap: .5rem; min-width: 190px; }
+.som-master-vol span { font-size: .78rem; font-weight: 700; color: var(--ouro); white-space: nowrap; }
+
+/* ---------- One-Shot Ativo + Botão ■ no Cantinho ---------- */
+.som-pad-wrap { display: flex; flex-direction: column; gap: .25rem; }
+.som-pad { position: relative; width: 100%; }
+.som-pad.is-playing {
+  border-color: var(--ouro);
+  background: color-mix(in srgb, var(--ouro) 18%, var(--painel));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--ouro) 40%, transparent);
+}
+.som-pad-stop {
+  position: absolute; top: 5px; right: 5px;
+  width: 22px; height: 22px; border-radius: 6px;
+  display: grid; place-items: center; font-size: 11px; line-height: 1;
+  background: var(--critico); color: #fff; border: 1px solid rgba(255,255,255,0.45);
+  cursor: pointer; z-index: 2;
+}
+.som-pad-stop:hover { filter: brightness(1.15); transform: scale(1.08); }
+
+/* ---------- Mix Ativo & Modo Editar ---------- */
+.som-mix-ativo { border-color: var(--ouro); background: color-mix(in srgb, var(--painel) 94%, var(--ouro) 6%); }
+.som-edit-aviso {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .5rem .75rem; margin-bottom: .75rem; border-radius: var(--raio);
+  border: 1px dashed var(--ouro); background: color-mix(in srgb, var(--ouro) 10%, var(--painel));
+  font-size: .82rem; color: var(--ouro);
+}
+.som-cena-wrap { display: flex; flex-direction: column; gap: .25rem; }
+.som-cena-wrap .som-cena { width: 100%; }
+.som-edit-controles, .som-edit-inline {
+  display: flex; align-items: center; justify-content: center; gap: 3px;
+}
+.som-edit-controles button, .som-edit-inline button {
+  min-width: 24px; height: 24px; padding: 0 5px; border-radius: 5px;
+  border: 1px solid var(--borda); background: var(--fundo); color: var(--texto);
+  font-size: .78rem; cursor: pointer; display: inline-grid; place-items: center;
+}
+.som-edit-controles button.is-del, .som-edit-inline button.is-del {
+  color: var(--perigo); border-color: color-mix(in srgb, var(--perigo) 45%, var(--borda));
+}
+
+/* ---------- Cores Customizadas & Seletor de Ícones ---------- */
+.som-cena.tem-cor, .som-pad.tem-cor, .som-canal.tem-cor {
+  border-color: color-mix(in srgb, var(--cor-bloco) 70%, var(--borda));
+  background: color-mix(in srgb, var(--cor-bloco) 14%, var(--painel));
+}
+.som-cena.tem-cor .som-cena-topo, .som-pad.tem-cor svg, .som-canal.tem-cor .som-canal-btn svg {
+  color: var(--cor-bloco);
+}
+.som-cena.tem-cor.is-ativa, .som-pad.tem-cor.is-playing, .som-canal.tem-cor.is-ativa {
+  border-color: var(--cor-bloco);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--cor-bloco) 40%, transparent);
+}
+.chip.tem-cor { border-color: var(--cor-bloco); }
+
+.som-icone-grid {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: .35rem; margin-top: .25rem;
+}
+@media (max-width: 520px) { .som-icone-grid { grid-template-columns: repeat(6, 1fr); } }
+.som-icone-opt {
+  min-height: 38px; border-radius: 8px; border: 1px solid var(--borda);
+  background: var(--fundo); color: var(--texto); display: grid; place-items: center; cursor: pointer;
+}
+.som-icone-opt.ativo {
+  border-color: var(--ouro); background: color-mix(in srgb, var(--ouro) 22%, var(--fundo)); color: var(--ouro);
+}
+.som-cor-lista { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .25rem; }
+.som-cor-opt {
+  width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--borda);
+  background: var(--fundo); color: var(--suave); font-size: .85rem;
+  display: grid; place-items: center; cursor: pointer;
+}
+.som-cor-opt.ativo { border-color: #fff; transform: scale(1.1); }
+.som-cena-camadas-edit { display: flex; flex-direction: column; gap: .35rem; margin-top: .25rem; }
+.som-cena-camada-row {
+  display: flex; align-items: center; gap: .5rem; padding: .3rem .5rem;
+  border-radius: 8px; background: var(--fundo); border: 1px solid var(--borda);
+}
+.som-cena-camada-nome { flex: 1; font-size: .84rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.som-cena-camada-row input[type="range"] { width: 100px; }
+.som-cena-camada-row small { width: 34px; text-align: right; color: var(--suave); }
+
+/* Favoritos configuráveis e painel de efeitos rápidos do combate. */
+.som-pad-item{position:relative;min-width:0}
+.som-pad-item .som-pad{width:100%;height:100%;padding-top:1.8rem}
+.som-pad-favorito{position:absolute;z-index:2;top:.28rem;right:.35rem;width:30px;height:30px;border:1px solid var(--borda);border-radius:8px;background:rgba(10,10,14,.58);color:var(--texto-suave);font-size:1.25rem;line-height:1;cursor:pointer}
+.som-pad-favorito.ativo{color:#e5c37d;border-color:rgba(229,195,125,.5);background:rgba(130,91,35,.25)}
+
+/* Controles independentes para interromper um efeito sem dispará-lo novamente. */
+.som-pad-parar{position:absolute;z-index:4;top:.3rem;left:.35rem;width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.5);border-radius:8px;background:var(--critico);color:#fff;font-size:.8rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.som-pad-parar:hover{filter:brightness(1.15);transform:scale(1.06)}
+.som-pad-item .som-pad-parar:focus-visible,.som-pad-item .som-pad-favorito:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}

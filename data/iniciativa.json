@@ -2,5 +2,6 @@
   "rodada": 1,
   "turno": 0,
   "mostrar": false,
-  "combatentes": []
+  "combatentes": [],
+  "ativo": false
 }

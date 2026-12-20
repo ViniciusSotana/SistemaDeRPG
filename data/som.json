@@ -1,0 +1,791 @@
+{
+  "versao": 308,
+  "cenaAtivaId": "batalha-epica",
+  "silenciado": true,
+  "corteSeco": false,
+  "modoCaixaSom": true,
+  "playlistUrl": "",
+  "faixas": [
+    {
+      "id": "mus-batalha-epica",
+      "nome": "Batalha Épica",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "combate",
+      "url": "/sons/musica-batalha-epica.mp3"
+    },
+    {
+      "id": "mus-batalha-orquestral",
+      "nome": "Combate Orquestral",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "combate",
+      "url": "/sons/musica-batalha-orquestral.mp3"
+    },
+    {
+      "id": "mus-chefe-cruzada",
+      "nome": "Chefe / Marcha",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "combate",
+      "url": "/sons/musica-chefe-cruzada.mp3"
+    },
+    {
+      "id": "mus-orgao-gotico",
+      "nome": "Órgão Gótico",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "som",
+      "url": "/sons/musica-orgao-gotico.mp3"
+    },
+    {
+      "id": "mus-danca-macabra",
+      "nome": "Dança Macabra",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "morte",
+      "url": "/sons/musica-danca-macabra.mp3"
+    },
+    {
+      "id": "mus-horror-crianca",
+      "nome": "Horror Sombrio",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "morte",
+      "url": "/sons/musica-horror-crianca.mp3"
+    },
+    {
+      "id": "mus-horror-pavor",
+      "nome": "Pavor & Tensão",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "amedrontado",
+      "url": "/sons/musica-horror-pavor.mp3"
+    },
+    {
+      "id": "mus-masmorra-sombria",
+      "nome": "Masmorra Opressiva",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "nevoa",
+      "url": "/sons/musica-masmorra-sombria.mp3"
+    },
+    {
+      "id": "mus-corredor-escuro",
+      "nome": "Corredor Escuro",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "nevoa",
+      "url": "/sons/musica-corredor-escuro.mp3"
+    },
+    {
+      "id": "mus-horror-classico",
+      "nome": "Horror Clássico",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "morte",
+      "url": "/sons/musica-horror-classico.mp3"
+    },
+    {
+      "id": "mus-ritual-sombras",
+      "nome": "Ritual das Sombras",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "magia",
+      "url": "/sons/musica-ritual-sombras.mp3"
+    },
+    {
+      "id": "mus-taverna-medieval",
+      "nome": "Taverna Medieval",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "grupo",
+      "url": "/sons/musica-taverna-medieval.mp3"
+    },
+    {
+      "id": "mus-alaude-calmo",
+      "nome": "Alaúde Tranquilo",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "descansoCurto",
+      "url": "/sons/musica-alaude-calmo.mp3"
+    },
+    {
+      "id": "mus-conto-meia-noite",
+      "nome": "Conto da Meia-Noite",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "descansoLongo",
+      "url": "/sons/musica-conto-meia-noite.mp3"
+    },
+    {
+      "id": "mus-senhor-terras",
+      "nome": "Senhor das Terras",
+      "tipo": "loop",
+      "categoria": "musica",
+      "icone": "local",
+      "url": "/sons/musica-senhor-das-terras.mp3"
+    },
+    {
+      "id": "amb-chuva",
+      "nome": "Chuva Pesada",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "nevoa",
+      "url": "/sons/amb-chuva-forte.ogg"
+    },
+    {
+      "id": "amb-chuva-telhado",
+      "nome": "Chuva no Telhado",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "nevoa",
+      "url": "/sons/amb-chuva-telhado.ogg"
+    },
+    {
+      "id": "amb-chuva-leve",
+      "nome": "Chuva Leve",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "nevoa",
+      "url": "/sons/amb-chuva-leve.ogg"
+    },
+    {
+      "id": "amb-tempestade",
+      "nome": "Tempestade com Trovões",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "alerta",
+      "url": "/sons/amb-tempestade.ogg"
+    },
+    {
+      "id": "amb-vento",
+      "nome": "Vento Forte Uivando",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "ondas",
+      "url": "/sons/amb-vento-uivando.ogg"
+    },
+    {
+      "id": "amb-vento-frio",
+      "nome": "Vento Frio",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "ondas",
+      "url": "/sons/amb-vento-frio.ogg"
+    },
+    {
+      "id": "amb-vento-assombrado",
+      "nome": "Vento Assombrado",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "nevoa",
+      "url": "/sons/sfx-vento-assombrado.ogg"
+    },
+    {
+      "id": "amb-horror-fundo",
+      "nome": "Atmosfera de Horror",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "morte",
+      "url": "/sons/horror_ambience.ogg"
+    },
+    {
+      "id": "amb-zumbido",
+      "nome": "Zumbido Sinistro",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "morte",
+      "url": "/sons/sfx-zumbido-sinistro.ogg"
+    },
+    {
+      "id": "amb-fogueira",
+      "nome": "Fogueira / Lareira",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "descansoCurto",
+      "url": "/sons/amb-fogueira.ogg"
+    },
+    {
+      "id": "amb-taverna-multidao",
+      "nome": "Taverna Movimentada",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "grupo",
+      "url": "/sons/tavern_crowd.ogg"
+    },
+    {
+      "id": "amb-taverna-vozes",
+      "nome": "Burburinho de Vozes",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "grupo",
+      "url": "/sons/amb-taverna-vozes.ogg"
+    },
+    {
+      "id": "amb-rio",
+      "nome": "Rio / Riacho Correndo",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "ondas",
+      "url": "/sons/amb-rio-correnteza.ogg"
+    },
+    {
+      "id": "amb-ondas",
+      "nome": "Lago / Ondas na Pedra",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "ondas",
+      "url": "/sons/waves_rock.ogg"
+    },
+    {
+      "id": "amb-corvos",
+      "nome": "Bando de Corvos",
+      "tipo": "loop",
+      "categoria": "ambiente",
+      "icone": "amedrontado",
+      "url": "/sons/sfx-corvos-bando.ogg"
+    },
+    {
+      "id": "sfx-grito-morte",
+      "nome": "Grito Humano",
+      "tipo": "oneshot",
+      "categoria": "vozes",
+      "icone": "morte",
+      "url": "/sons/sfx-grito-morte.ogg"
+    },
+    {
+      "id": "sfx-grito-guerra",
+      "nome": "Grito de Guerra",
+      "tipo": "oneshot",
+      "categoria": "vozes",
+      "icone": "combate",
+      "url": "/sons/sfx-grito-guerra.ogg"
+    },
+    {
+      "id": "sfx-gemidos-agonia",
+      "nome": "Gemidos de Agonia",
+      "tipo": "oneshot",
+      "categoria": "vozes",
+      "icone": "inconsciente",
+      "url": "/sons/sfx-gemidos-agonia.ogg"
+    },
+    {
+      "id": "sfx-vozes-gemendo",
+      "nome": "Coro Gemendo",
+      "tipo": "oneshot",
+      "categoria": "vozes",
+      "icone": "amedrontado",
+      "url": "/sons/sfx-vozes-gemendo.ogg"
+    },
+    {
+      "id": "sfx-risada-sinistra",
+      "nome": "Risada Sinistra",
+      "tipo": "oneshot",
+      "categoria": "vozes",
+      "icone": "morte",
+      "url": "/sons/sfx-risada-sinistra.ogg"
+    },
+    {
+      "id": "sfx-espada-metal",
+      "nome": "Espada no Aço",
+      "tipo": "oneshot",
+      "categoria": "combate",
+      "icone": "combate",
+      "url": "/sons/sfx-espada-metal.ogg"
+    },
+    {
+      "id": "sfx-choque-aco",
+      "nome": "Choque de Armadura",
+      "tipo": "oneshot",
+      "categoria": "combate",
+      "icone": "ca",
+      "url": "/sons/sfx-choque-aco.ogg"
+    },
+    {
+      "id": "sfx-pancada-clava",
+      "nome": "Pancada Pesada",
+      "tipo": "oneshot",
+      "categoria": "combate",
+      "icone": "combate",
+      "url": "/sons/sfx-pancada-clava.ogg"
+    },
+    {
+      "id": "sfx-osso-quebrando",
+      "nome": "Osso Quebrando",
+      "tipo": "oneshot",
+      "categoria": "combate",
+      "icone": "morte",
+      "url": "/sons/sfx-osso-quebrando.ogg"
+    },
+    {
+      "id": "sfx-explosao-perto",
+      "nome": "Explosão",
+      "tipo": "oneshot",
+      "categoria": "combate",
+      "icone": "evocacao",
+      "url": "/sons/sfx-explosao-perto.ogg"
+    },
+    {
+      "id": "sfx-magia-sombria",
+      "nome": "Magia Sombria",
+      "tipo": "oneshot",
+      "categoria": "magia",
+      "icone": "necromancia",
+      "url": "/sons/sfx-magia-sombria.ogg"
+    },
+    {
+      "id": "sfx-magia-vortice",
+      "nome": "Portal Mágico",
+      "tipo": "oneshot",
+      "categoria": "magia",
+      "icone": "magia",
+      "url": "/sons/sfx-magia-vortice.ogg"
+    },
+    {
+      "id": "sfx-magia-eletrica",
+      "nome": "Raio Arcano",
+      "tipo": "oneshot",
+      "categoria": "magia",
+      "icone": "evocacao",
+      "url": "/sons/sfx-magia-eletrica.ogg"
+    },
+    {
+      "id": "sfx-tensao-subindo",
+      "nome": "Crescendo de Tensão",
+      "tipo": "oneshot",
+      "categoria": "horror",
+      "icone": "alerta",
+      "url": "/sons/sfx-tensao-subindo.ogg"
+    },
+    {
+      "id": "sfx-zumbi-rosnado",
+      "nome": "Zumbi / Morto-Vivo",
+      "tipo": "oneshot",
+      "categoria": "horror",
+      "icone": "morte",
+      "url": "/sons/sfx-zumbi-rosnado.ogg"
+    },
+    {
+      "id": "sfx-monstro-ataque",
+      "nome": "Criatura / Banshee",
+      "tipo": "oneshot",
+      "categoria": "horror",
+      "icone": "amedrontado",
+      "url": "/sons/sfx-monstro-ataque.ogg"
+    },
+    {
+      "id": "sfx-lobo-uivo",
+      "nome": "Uivo de Lobo",
+      "tipo": "oneshot",
+      "categoria": "horror",
+      "icone": "encontros",
+      "url": "/sons/sfx-lobo-uivo.ogg"
+    },
+    {
+      "id": "sfx-fera-rosnando",
+      "nome": "Fera Rosnando",
+      "tipo": "oneshot",
+      "categoria": "horror",
+      "icone": "encontros",
+      "url": "/sons/sfx-fera-rosnando.ogg"
+    },
+    {
+      "id": "sfx-corvo",
+      "nome": "Corvo",
+      "tipo": "oneshot",
+      "categoria": "horror",
+      "icone": "amedrontado",
+      "url": "/sons/sfx-corvo.ogg"
+    },
+    {
+      "id": "sfx-coruja",
+      "nome": "Coruja",
+      "tipo": "oneshot",
+      "categoria": "horror",
+      "icone": "descansoLongo",
+      "url": "/sons/sfx-coruja.ogg"
+    },
+    {
+      "id": "sfx-passos-correndo",
+      "nome": "Pessoa Correndo",
+      "tipo": "oneshot",
+      "categoria": "foley",
+      "icone": "deslocamento",
+      "url": "/sons/sfx-passos-correndo.ogg"
+    },
+    {
+      "id": "sfx-passos-floresta",
+      "nome": "Passos em Folhas",
+      "tipo": "oneshot",
+      "categoria": "foley",
+      "icone": "deslocamento",
+      "url": "/sons/sfx-passos-floresta.ogg"
+    },
+    {
+      "id": "sfx-porta-rangendo",
+      "nome": "Porta Rangendo",
+      "tipo": "oneshot",
+      "categoria": "foley",
+      "icone": "trancado",
+      "url": "/sons/sfx-porta-rangendo.ogg"
+    },
+    {
+      "id": "sfx-portao-fechando",
+      "nome": "Portão Batendo",
+      "tipo": "oneshot",
+      "categoria": "foley",
+      "icone": "trancado",
+      "url": "/sons/sfx-portao-fechando.ogg"
+    },
+    {
+      "id": "sfx-batida-porta",
+      "nome": "Batidas na Porta",
+      "tipo": "oneshot",
+      "categoria": "foley",
+      "icone": "alerta",
+      "url": "/sons/sfx-batida-porta.ogg"
+    },
+    {
+      "id": "sfx-correntes",
+      "nome": "Correntes",
+      "tipo": "oneshot",
+      "categoria": "foley",
+      "icone": "trancado",
+      "url": "/sons/sfx-correntes.ogg"
+    },
+    {
+      "id": "sfx-vidro-quebrando",
+      "nome": "Vidro Quebrando",
+      "tipo": "oneshot",
+      "categoria": "foley",
+      "icone": "concentracao",
+      "url": "/sons/sfx-vidro-quebrando.ogg"
+    },
+    {
+      "id": "sfx-sino-igreja",
+      "nome": "Sino de Igreja",
+      "tipo": "oneshot",
+      "categoria": "clima",
+      "icone": "local",
+      "url": "/sons/sfx-sino-igreja.ogg"
+    },
+    {
+      "id": "sfx-trovao",
+      "nome": "Trovão",
+      "tipo": "oneshot",
+      "categoria": "clima",
+      "icone": "iniciativa",
+      "url": "/sons/sfx-trovao.ogg"
+    },
+    {
+      "id": "yt-ed1f1710c6",
+      "nome": "clique",
+      "tipo": "oneshot",
+      "categoria": "combate",
+      "icone": "pv",
+      "url": "/api/audio/ed1f1710c6e63490.m4a",
+      "origem": "youtube",
+      "duracao": 8,
+      "cor": "#4a89dc"
+    }
+  ],
+  "camadasAtivas": [
+    {
+      "faixaId": "mus-batalha-epica",
+      "volume": 0.85
+    }
+  ],
+  "cenas": [
+    {
+      "id": "batalha-epica",
+      "nome": "Batalha Épica",
+      "camadas": [
+        {
+          "faixaId": "mus-batalha-epica",
+          "volume": 0.85
+        }
+      ]
+    },
+    {
+      "id": "combate-orquestral",
+      "nome": "Combate Orquestral",
+      "camadas": [
+        {
+          "faixaId": "mus-batalha-orquestral",
+          "volume": 0.85
+        }
+      ]
+    },
+    {
+      "id": "batalha-chefe",
+      "nome": "Batalha de Chefe",
+      "camadas": [
+        {
+          "faixaId": "mus-chefe-cruzada",
+          "volume": 0.85
+        },
+        {
+          "faixaId": "amb-tempestade",
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "catedral-orgao",
+      "nome": "Catedral / Órgão",
+      "camadas": [
+        {
+          "faixaId": "mus-orgao-gotico",
+          "volume": 0.82
+        },
+        {
+          "faixaId": "amb-vento-assombrado",
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "danca-macabra",
+      "nome": "Dança Macabra",
+      "camadas": [
+        {
+          "faixaId": "mus-danca-macabra",
+          "volume": 0.82
+        }
+      ]
+    },
+    {
+      "id": "taverna-animada",
+      "nome": "Taverna Medieval",
+      "camadas": [
+        {
+          "faixaId": "mus-taverna-medieval",
+          "volume": 0.72
+        },
+        {
+          "faixaId": "amb-taverna-multidao",
+          "volume": 0.5
+        },
+        {
+          "faixaId": "amb-fogueira",
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "descanso-alaude",
+      "nome": "Descanso / Alaúde",
+      "camadas": [
+        {
+          "faixaId": "mus-alaude-calmo",
+          "volume": 0.78
+        },
+        {
+          "faixaId": "amb-fogueira",
+          "volume": 0.5
+        },
+        {
+          "faixaId": "amb-chuva-telhado",
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "vila-nevoa",
+      "nome": "Vila na Névoa",
+      "camadas": [
+        {
+          "faixaId": "mus-conto-meia-noite",
+          "volume": 0.72
+        },
+        {
+          "faixaId": "amb-vento-frio",
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "castelo-nobre",
+      "nome": "Corte / Fortaleza",
+      "camadas": [
+        {
+          "faixaId": "mus-senhor-terras",
+          "volume": 0.78
+        },
+        {
+          "faixaId": "amb-fogueira",
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "exploracao-nevoa",
+      "nome": "Exploração Sombria",
+      "camadas": [
+        {
+          "faixaId": "mus-corredor-escuro",
+          "volume": 0.76
+        },
+        {
+          "faixaId": "amb-vento-assombrado",
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "cripta-masmorra",
+      "nome": "Cripta / Masmorra",
+      "camadas": [
+        {
+          "faixaId": "mus-masmorra-sombria",
+          "volume": 0.78
+        },
+        {
+          "faixaId": "amb-horror-fundo",
+          "volume": 0.45
+        },
+        {
+          "faixaId": "amb-zumbido",
+          "volume": 0.32
+        }
+      ]
+    },
+    {
+      "id": "horror-pavor",
+      "nome": "Pavor & Emboscada",
+      "camadas": [
+        {
+          "faixaId": "mus-horror-pavor",
+          "volume": 0.82
+        },
+        {
+          "faixaId": "amb-vento",
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "ritual-sombras",
+      "nome": "Ritual das Sombras",
+      "camadas": [
+        {
+          "faixaId": "mus-ritual-sombras",
+          "volume": 0.78
+        },
+        {
+          "faixaId": "amb-fogueira",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "id": "estrada-chuva",
+      "nome": "Estrada sob Chuva",
+      "camadas": [
+        {
+          "faixaId": "amb-chuva",
+          "volume": 0.8
+        },
+        {
+          "faixaId": "amb-vento",
+          "volume": 0.42
+        }
+      ]
+    },
+    {
+      "id": "tempestade-noite",
+      "nome": "Tempestade Sombria",
+      "camadas": [
+        {
+          "faixaId": "amb-tempestade",
+          "volume": 0.85
+        },
+        {
+          "faixaId": "amb-vento",
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "margem-rio",
+      "nome": "Margem do Rio",
+      "camadas": [
+        {
+          "faixaId": "amb-rio",
+          "volume": 0.75
+        },
+        {
+          "faixaId": "amb-vento-frio",
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "cemiterio",
+      "nome": "Cemitério / Corvos",
+      "camadas": [
+        {
+          "faixaId": "amb-vento-assombrado",
+          "volume": 0.7
+        },
+        {
+          "faixaId": "amb-corvos",
+          "volume": 0.55
+        },
+        {
+          "faixaId": "mus-horror-crianca",
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "horror-crianca",
+      "nome": "Mistério Sinistro",
+      "camadas": [
+        {
+          "faixaId": "mus-horror-crianca",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "horror-classico",
+      "nome": "Horror Clássico",
+      "camadas": [
+        {
+          "faixaId": "mus-horror-classico",
+          "volume": 0.82
+        },
+        {
+          "faixaId": "amb-tempestade",
+          "volume": 0.42
+        }
+      ]
+    }
+  ],
+  "faixasOcultas": [],
+  "cenasOcultas": [],
+  "faixasEditadas": {
+    "yt-ed1f1710c6": {
+      "nome": "clique",
+      "icone": "pv",
+      "cor": "#4a89dc",
+      "categoria": "combate",
+      "tipo": "oneshot"
+    }
+  },
+  "cenasEditadas": {},
+  "favoritos": [
+    "sfx-espada-metal",
+    "sfx-choque-aco",
+    "sfx-pancada-clava",
+    "sfx-magia-sombria",
+    "sfx-monstro-ataque",
+    "sfx-corvo",
+    "sfx-porta-rangendo",
+    "sfx-trovao"
+  ],
+  "ordemFaixas": [],
+  "ordemCenas": []
+}

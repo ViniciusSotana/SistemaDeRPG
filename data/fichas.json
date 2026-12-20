@@ -269,7 +269,7 @@
     "dvTipo": 10,
     "dvTotal": 3,
     "dvAtuais": 0,
-    "inspiracao": true,
+    "inspiracao": false,
     "espacos": {
       "1": {
         "max": 4,
@@ -314,8 +314,10 @@
     "dono": "j3",
     "id": "827e62f6b7d1",
     "criadoEm": "2026-11-29T12:34:49.378Z",
-    "atualizadoEm": "2026-11-29T17:27:30.894Z",
-    "imagem": "/api/imagens/11c82e7429ee944c.jpg"
+    "atualizadoEm": "2026-12-20T11:42:47.604Z",
+    "imagem": "/api/imagens/11c82e7429ee944c.jpg",
+    "curaMaosGastos": 5,
+    "buffs": []
   },
   {
     "nome": "Sage",

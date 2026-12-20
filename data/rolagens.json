@@ -1,0 +1,136 @@
+[
+  {
+    "id": "45801ef5a650",
+    "autor": "j3",
+    "autorNome": "Eduardi- Edi",
+    "rotulo": "Dano (Destruição Divina (1º))",
+    "secreta": false,
+    "ts": 1797740092128,
+    "expressao": "2d8",
+    "modo": "normal",
+    "critico": false,
+    "desastre": false,
+    "dados": [
+      2,
+      8
+    ],
+    "mod": 0,
+    "total": 10,
+    "detalhe": "[2,8]"
+  },
+  {
+    "id": "3a84c89ecaef",
+    "autor": "mestre",
+    "autorNome": "Eduardi- Edi",
+    "rotulo": "Dano (Smite vs Morto-Vivo (1º))",
+    "secreta": false,
+    "ts": 1797740034972,
+    "expressao": "3d8",
+    "modo": "normal",
+    "critico": false,
+    "desastre": false,
+    "dados": [
+      3,
+      8,
+      7
+    ],
+    "mod": 0,
+    "total": 18,
+    "detalhe": "[3,8,7]"
+  },
+  {
+    "id": "9b8a39d08ffc",
+    "autor": "mestre",
+    "autorNome": "Eduardi- Edi",
+    "rotulo": "Dano (Destruição Divina (1º))",
+    "secreta": false,
+    "ts": 1797740031857,
+    "expressao": "2d8",
+    "modo": "normal",
+    "critico": false,
+    "desastre": false,
+    "dados": [
+      2,
+      7
+    ],
+    "mod": 0,
+    "total": 9,
+    "detalhe": "[2,7]"
+  },
+  {
+    "id": "34a3eae03c2f",
+    "autor": "mestre",
+    "autorNome": "Eduardi- Edi",
+    "rotulo": "Dano (Destruição Divina (1º))",
+    "secreta": false,
+    "ts": 1797740031053,
+    "expressao": "2d8",
+    "modo": "normal",
+    "critico": false,
+    "desastre": false,
+    "dados": [
+      6,
+      5
+    ],
+    "mod": 0,
+    "total": 11,
+    "detalhe": "[6,5]"
+  },
+  {
+    "id": "d698e7168f44",
+    "autor": "mestre",
+    "autorNome": "Eduardi- Edi",
+    "rotulo": "Dano (Destruição Divina (1º))",
+    "secreta": false,
+    "ts": 1797740030227,
+    "expressao": "2d8",
+    "modo": "normal",
+    "critico": false,
+    "desastre": false,
+    "dados": [
+      5,
+      5
+    ],
+    "mod": 0,
+    "total": 10,
+    "detalhe": "[5,5]"
+  },
+  {
+    "id": "edb824d04a00",
+    "autor": "mestre",
+    "autorNome": "Eduardi- Edi",
+    "rotulo": "Dano (Destruição Divina (1º))",
+    "secreta": false,
+    "ts": 1797740028996,
+    "expressao": "2d8",
+    "modo": "normal",
+    "critico": false,
+    "desastre": false,
+    "dados": [
+      7,
+      3
+    ],
+    "mod": 0,
+    "total": 10,
+    "detalhe": "[7,3]"
+  },
+  {
+    "id": "ff9244be62fe",
+    "autor": "mestre",
+    "autorNome": "Eduardi- Edi",
+    "rotulo": "Dano (Destruição Divina (1º))",
+    "secreta": false,
+    "ts": 1797740021053,
+    "expressao": "2d8",
+    "modo": "normal",
+    "critico": false,
+    "desastre": false,
+    "dados": [
+      8,
+      8
+    ],
+    "mod": 0,
+    "total": 16,
+    "detalhe": "[8,8]"
+  }
+]

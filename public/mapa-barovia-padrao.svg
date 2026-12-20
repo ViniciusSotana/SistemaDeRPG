@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <radialGradient id="parch" cx="50%" cy="48%" r="70%">
+      <stop offset="0%" stop-color="#e7d6b1"/>
+      <stop offset="65%" stop-color="#ccb180"/>
+      <stop offset="100%" stop-color="#8b6f47"/>
+    </radialGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5d7985"/>
+      <stop offset="100%" stop-color="#3c525c"/>
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Pergaminho base -->
+  <rect width="1600" height="1000" fill="url(#parch)"/>
+
+  <!-- Moldura ornamentada -->
+  <rect x="24" y="24" width="1552" height="952" fill="none" stroke="#473219" stroke-width="5"/>
+  <rect x="38" y="38" width="1524" height="924" fill="none" stroke="#473219" stroke-width="1.5" stroke-dasharray="10 6"/>
+
+  <!-- Grade sutil de cartografia -->
+  <g stroke="#6b4e2b" stroke-opacity="0.14" stroke-width="1">
+    <line x1="200" y1="40" x2="200" y2="960"/><line x1="400" y1="40" x2="400" y2="960"/>
+    <line x1="600" y1="40" x2="600" y2="960"/><line x1="800" y1="40" x2="800" y2="960"/>
+    <line x1="1000" y1="40" x2="1000" y2="960"/><line x1="1200" y1="40" x2="1200" y2="960"/>
+    <line x1="1400" y1="40" x2="1400" y2="960"/>
+    <line x1="40" y1="200" x2="1560" y2="200"/><line x1="40" y1="400" x2="1560" y2="400"/>
+    <line x1="40" y1="600" x2="1560" y2="600"/><line x1="40" y1="800" x2="1560" y2="800"/>
+  </g>
+
+  <!-- Cordilheira Norte -->
+  <g fill="#7d6446" stroke="#3f2d18" stroke-width="2" opacity="0.88">
+    <path d="M120,250 L210,120 L300,250 Z"/><path d="M230,270 L340,100 L450,270 Z"/>
+    <path d="M380,250 L490,115 L600,250 Z"/><path d="M540,260 L660,105 L780,260 Z"/>
+    <path d="M720,245 L840,95 L960,245 Z"/><path d="M900,265 L1030,110 L1160,265 Z"/>
+    <path d="M1080,260 L1210,120 L1340,260 Z"/><path d="M1260,280 L1380,145 L1500,280 Z"/>
+  </g>
+  <!-- Cordilheira Sul -->
+  <g fill="#755c3f" stroke="#3f2d18" stroke-width="2" opacity="0.85">
+    <path d="M120,880 L240,720 L360,880 Z"/><path d="M300,900 L440,730 L580,900 Z"/>
+    <path d="M520,895 L680,710 L840,895 Z"/><path d="M760,910 L920,735 L1080,910 Z"/>
+    <path d="M1020,895 L1180,720 L1340,895 Z"/><path d="M1240,890 L1390,740 L1520,890 Z"/>
+  </g>
+
+  <!-- Florestas (pinheiros estilizados) -->
+  <g fill="#4c5d41" fill-opacity="0.52" stroke="#2d3825" stroke-width="1">
+    <ellipse cx="320" cy="430" rx="140" ry="70" filter="url(#soft)"/>
+    <ellipse cx="520" cy="600" rx="190" ry="85" filter="url(#soft)"/>
+    <ellipse cx="1090" cy="610" rx="180" ry="90" filter="url(#soft)"/>
+    <ellipse cx="1270" cy="410" rx="145" ry="75" filter="url(#soft)"/>
+  </g>
+
+  <!-- Rio sinuoso atravessando o vale -->
+  <path d="M 80,520 C 260,480 410,590 610,500 S 940,360 1160,480 S 1420,560 1550,510"
+        fill="none" stroke="url(#river)" stroke-width="18" stroke-linecap="round" opacity="0.78"/>
+  <path d="M 80,520 C 260,480 410,590 610,500 S 940,360 1160,480 S 1420,560 1550,510"
+        fill="none" stroke="#a6c0c9" stroke-width="2" opacity="0.45"/>
+
+  <!-- Lago central -->
+  <ellipse cx="760" cy="410" rx="95" ry="48" fill="url(#river)" stroke="#3c525c" stroke-width="3" opacity="0.82"/>
+
+  <!-- Estrada principal do vale (tracejada em tinta sépia) -->
+  <path d="M 110,570 C 280,560 440,510 620,535 S 940,620 1120,530 S 1380,450 1500,470"
+        fill="none" stroke="#5c3818" stroke-width="7" stroke-dasharray="16 8" stroke-linecap="round"/>
+
+  <!-- Bússola no canto inferior direito -->
+  <g transform="translate(1415, 815)" stroke="#3a2612" fill="#3a2612">
+    <circle cx="0" cy="0" r="64" fill="none" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="56" fill="none" stroke-width="1" stroke-dasharray="4 4"/>
+    <polygon points="0,-54 9,-8 0,0 -9,-8"/>
+    <polygon points="0,54 9,8 0,0 -9,8" fill="#8b6f47"/>
+    <polygon points="54,0 8,9 0,0 8,-9" fill="#8b6f47"/>
+    <polygon points="-54,0 -8,9 0,0 -8,-9" fill="#8b6f47"/>
+    <text x="0" y="-72" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold">N</text>
+  </g>
+
+  <!-- Título neutro do pergaminho -->
+  <text x="800" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="38" letter-spacing="6" fill="#3b2612" font-weight="bold">VALE DAS BRUMAS</text>
+  <line x1="590" y1="106" x2="1010" y2="106" stroke="#3b2612" stroke-width="1.5"/>
+</svg>

@@ -1,11 +1,9 @@
 # Mesa de RPG — D&D 5e (Curse of Strahd)
 
 ## Como rodar no seu PC
-1. Instale o Node.js (versão 18 ou superior): https://nodejs.org
-2. Abra o terminal na pasta do projeto e rode:
-   npm install
-   npm run dev
-3. No notebook, abra http://localhost:3000
+1. Instale o Node.js LTS (recomendado: Node.js 20 LTS): https://nodejs.org
+2. Dê duplo clique em `INICIAR_MESA.bat`. Na primeira execução, o inicializador instala as dependências (é necessário ter internet).
+3. Mantenha a janela do terminal aberta e, no computador do mestre, abra http://localhost:3000
 
 ## Para os jogadores entrarem pelo celular
 - Notebook e celulares precisam estar no mesmo Wi-Fi.
@@ -25,7 +23,7 @@ Floresta Svalich e Templo Âmbar. A escolha fica salva em cada aparelho.
 Edite `config.json` para trocar o PIN do mestre (padrão 1234) e os nomes dos jogadores.
 
 ## O que cada módulo faz
-- **Fichas** — ficha completa de D&D 5e. Cada jogador cria e edita a sua; os outros veem em modo leitura. Modificadores, bônus de proficiência, perícias e percepção passiva são calculados sozinhos. Clique em um atributo, perícia, resistência ou ataque para rolar o d20. Tudo é salvo automaticamente.
+- **Fichas** — ficha completa de D&D 5e. Cada jogador cria e edita a sua; os outros veem em modo leitura. Modificadores, bônus de proficiência, perícias e percepção passiva são calculados automaticamente. O padrão é rolar os dados físicos e informar o resultado no aplicativo; a rolagem digital permanece disponível como opção. Tudo é salvo automaticamente.
 - **NPCs, Locais, Armas e Itens** — o mestre cadastra. Cada um tem "Notas secretas do mestre" (jogadores nunca recebem esse texto) e a opção "Visível para os jogadores" (desmarcado = só o mestre vê).
 - **NPCs**: CA, PV e ND só aparecem para o mestre (o servidor nem envia esses dados aos jogadores).
 - **Locais** aparecem primeiro como seções (Vallaki, Krezk, Castelo Ravenloft…); ao clicar numa seção, aparece o que tem dentro dela.
@@ -33,7 +31,7 @@ Edite `config.json` para trocar o PIN do mestre (padrão 1234) e os nomes dos jo
 - **Itens** têm três categorias, com abas para filtrar: **Arma** (tipo, bônus, dano, propriedades), **Armadura** (tipo, CA, força mínima,
   furtividade) e **Itens Gerais** (relíquias, documentos, poções…, sem dano nem CA).
 - **Anotações** — diário da campanha. Todos escrevem; marcando "privada", só o autor vê.
-- **Iniciativa** (só mestre) — adiciona os personagens dos jogadores, NPCs do cadastro ou monstros avulsos (com quantidade), rola a iniciativa, controla rodada/turno, PV e condições. Dano/cura em um personagem de jogador também atualiza a ficha dele.
+- **Iniciativa** (só mestre) — adiciona os personagens dos jogadores, NPCs do cadastro ou monstros avulsos (com quantidade), registra a iniciativa obtida com os dados físicos, controla rodada/turno, PV e condições. Dano/cura em um personagem de jogador também atualiza a ficha dele.
 
 ## Tempo real
 - As telas se atualizam **na hora**: o servidor mantém uma conexão aberta com cada navegador (`/api/eventos`) e avisa
@@ -47,7 +45,7 @@ Edite `config.json` para trocar o PIN do mestre (padrão 1234) e os nomes dos jo
 ## Condições
 As 15 condições do Livro do Jogador (Agarrado, Amedrontado, Atordoado, Caído, Cego, Enfeitiçado, Envenenado,
 Exaustão 1–6, Impedido, Incapacitado, Inconsciente, Invisível, Paralisado, Petrificado e Surdo).
-- Só o mestre liga/desliga, na ficha ou direto no combate (Iniciativa) — os dois ficam sincronizados.
+- Durante combate, o mestre controla a aplicação e remoção; fora de combate, alterações permitidas na ficha continuam disponíveis. O painel de Iniciativa e as fichas ficam sincronizados.
 - O jogador vê na ficha quais condições tem e o que cada uma faz.
 - As rolagens da ficha aplicam sozinhas desvantagem, vantagem e falha automática (ex.: Envenenado dá desvantagem
   em ataques e testes; Paralisado faz falhar resistências de Força e Destreza). Casos que dependem da situação
@@ -116,3 +114,29 @@ Seção "Descansos e recursos", logo acima das Condições:
 O app usa uma conexão contínua (Server-Sent Events) para avisar mudanças na hora. Alguns túneis, como o rápido do Cloudflare (`trycloudflare.com`), **não suportam** esse tipo de conexão. Por isso o app tem um caminho reserva: se a conexão contínua ficar muda por 20 s, o navegador passa a perguntar ao servidor a cada 1,5 s o que mudou (`/api/eventos?depois=N`) e volta sozinho para a conexão contínua quando ela funcionar. Cada evento tem um número, então nada chega duplicado, e se o servidor reiniciar as telas se recarregam.
 
 Resumo: nesse túnel as mudanças aparecem em até uns 2 segundos, sem F5. Em rede local ou servidor próprio continua instantâneo.
+
+## Atualizações da versão — experiência presencial
+- A ficha agora começa no modo **Dado na mesa**. Ao tocar em ataques, testes e resistências, informe o resultado do dado físico; o aplicativo soma os modificadores e mostra a conta. O modo de rolagem digital continua disponível como opção nas configurações rápidas da HUD.
+- A HUD da ficha mostra os seis atributos e modificadores, proficiência, deslocamento e percepção passiva sem precisar abrir a aba de atributos.
+- Durante combate compartilhado, alterações de PV, PV temporários, condições, concentração, exaustão, salvaguardas, gastos de dados de vida e Cura pelas Mãos enviados pela ficha vão para aprovação do mestre. Fora do combate, os campos editáveis continuam disponíveis conforme as permissões existentes.
+- O overlay de 0 PV acompanha o jogador em qualquer módulo e não pode ser dispensado por ele; o mestre controla os registros de salvaguardas e a liberação do estado crítico. O painel inicial destaca quando é a vez do próprio jogador.
+- O mestre pode iniciar uma **Evolução de nível** pela tela Iniciativa. Cada jogador recebe um modal com os marcos da classe, informa o resultado do dado de vida físico e registra escolhas. O mestre revisa e aprova; somente então nível, PV, dados de vida e espaços de magia são atualizados. Magias informadas são conferidas pelo nome e, quando compatíveis com a classe, adicionadas às magias conhecidas; classes que preparam magias ainda precisam marcar as preparadas na aba Magias.
+- O atalho **Som + música** aberto na Iniciativa agora prioriza o painel rápido de combate, com efeitos favoritos, botão para interromper um efeito individual e músicas no mesmo lugar. O atalho geral continua sendo `Alt+S`.
+
+## Iniciar com duplo clique no Windows
+Execute `INICIAR_MESA.bat`. Na primeira execução, ele instala as dependências; depois inicia o servidor de desenvolvimento. Mantenha a janela aberta durante a sessão. O endereço local é http://localhost:3000.
+
+## Backup antes de atualizar
+Feche o servidor e copie a pasta `data/` para um local seguro antes de substituir arquivos do projeto. Essa pasta contém as fichas, mapas, configurações de áudio, imagens e demais dados da sua mesa. A nova versão mantém os arquivos JSON existentes e cria `data/progressao.json` quando a primeira evolução for iniciada.
+
+
+## Atualizações de alinhamento
+- A tela inicial dos jogadores inclui **Minha Mesa**, com as fichas associadas, PV, CA, iniciativa, seis modificadores de atributo, condições e resumo do ataque principal.
+- A HUD da ficha mantém os seis atributos sempre acessíveis; o modo **Dado na mesa** é o padrão.
+- O mestre inicia a evolução de nível pela Iniciativa. O modal do jogador aparece em qualquer tela, pede o resultado do dado físico e registra escolhas; a aplicação só atualiza a ficha após aprovação do mestre.
+- A progressão calcula o ganho de PV e o ajuste retroativo quando o modificador de Constituição aumenta. Magias informadas são reconhecidas no catálogo, verificadas pela classe e adicionadas às conhecidas após aprovação. Recursos-base de classe são apresentados e rastreados por nível; subclasses e efeitos completos ainda exigem revisão da mesa.
+- Os mapas padrão e os mapas enviados pelo mestre ficam em `data/mapas-originais/`. A visão do jogador recebe uma imagem achatada com a névoa aplicada, sem a imagem original e sem o histórico de revelação.
+- O modo de áudio continua direcionado à caixa do computador do mestre. Efeitos individuais podem ser interrompidos sem cortar a música de fundo.
+- O projeto usa `sharp` para gerar as imagens protegidas dos mapas. Na primeira inicialização, o `INICIAR_MESA.bat` instala essa dependência via `npm install`.
+
+Consulte `IMPLEMENTACAO_E_VALIDACAO.md` para o registro do que foi implementado, dos testes executados e das validações que ainda precisam ser feitas no Windows e nos aparelhos reais.
