@@ -1,0 +1,453 @@
+/* =====================================================================
+   TELAS — Início, Dado, Ficha (legado + HUD), Combate, Calendário, Magias, Encontros
+   ===================================================================== */
+
+/* ---------- Dado (SVG) ---------- */
+.dado { display: block; overflow: visible; }
+.dado-corpo { fill: var(--dado-corpo); }
+.dado-face { fill: var(--dado-face); }
+.dado-aresta, .dado-contorno { stroke: var(--dado-linha); stroke-width: 2.4; stroke-linejoin: round; fill: none; }
+.dado-numero { fill: var(--dado-numero); font-family: var(--fonte-titulo); font-weight: 700; }
+.dado.rolando { animation: rolar-dado .65s cubic-bezier(.3, .6, .4, 1); }
+.dado-rolagem { animation: rolar-dado .55s cubic-bezier(.3, .6, .4, 1); margin-bottom: .2rem; }
+
+/* ---------- Página inicial ---------- */
+.entrada h1 { margin-top: .6rem; }
+.selo-entrada { filter: drop-shadow(0 0 22px var(--brilho)); }
+.fichas-entrada { margin-top: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.ficha-token { min-height: 150px; }
+.token {
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  font-family: var(--fonte-titulo); font-size: 2rem; color: var(--ouro);
+  background: radial-gradient(circle at 35% 30%, var(--painel-2), var(--fundo));
+  border: 2px solid var(--ouro); box-shadow: inset 0 0 0 4px var(--painel), 0 0 18px var(--brilho);
+}
+.ficha-token.mestre .token { color: var(--destaque-texto); background: radial-gradient(circle at 35% 30%, var(--destaque), var(--fundo)); }
+.heroi { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; margin: .4rem 0 1.2rem; }
+.heroi h1 { margin-bottom: .6rem; }
+.d20-rolavel {
+  display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: .4rem;
+  background: none; border: 0; color: var(--suave); font: inherit; font-style: italic; cursor: pointer;
+}
+.d20-rolavel .dado { filter: drop-shadow(0 0 24px var(--brilho)); transition: transform .2s; }
+.d20-rolavel:hover .dado { transform: scale(1.04); }
+.d20-rolavel.critico .legenda-dado { color: var(--sucesso); font-style: normal; font-weight: 700; }
+.d20-rolavel.desastre .legenda-dado { color: var(--perigo); font-style: normal; font-weight: 700; }
+.modulos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .8rem; }
+.cartao.modulo { flex-direction: row; justify-content: flex-start; align-items: center; gap: .9rem; min-height: 92px; text-align: left; text-decoration: none; }
+.medalhao {
+  flex-shrink: 0; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  color: var(--ouro); background: radial-gradient(circle at 35% 30%, var(--painel-2), var(--fundo));
+  border: 1px solid var(--ouro); box-shadow: inset 0 0 0 3px var(--painel), 0 0 10px var(--brilho);
+}
+.modulo-texto { display: flex; flex-direction: column; gap: .15rem; }
+.modulo-texto strong { font-family: var(--fonte-titulo); color: var(--ouro); font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
+.modulo-texto small { text-align: left; }
+
+/* ---------- Ficha (estilos base + compatibilidade) ---------- */
+.numeros, .pv { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: .6rem; margin-bottom: .8rem; }
+.numero {
+  display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .5rem;
+  border: 1px solid var(--borda); border-radius: 8px; background: var(--fundo); color: var(--texto); font: inherit;
+}
+.numero > span { font-size: .85rem; font-style: italic; color: var(--suave); text-align: center; }
+.numero b { font-size: 1.4rem; color: var(--ouro); font-variant-numeric: tabular-nums; }
+.numero .campo { text-align: center; font-size: 1.2rem; padding: .2rem; }
+.clicavel { cursor: pointer; }
+.clicavel:hover { border-color: var(--ouro); }
+.ajuste { display: flex; gap: .3rem; align-items: center; }
+.ajuste .campo { width: 4.5rem; }
+.ajuste .botao { padding: .45rem .7rem; }
+.mortes { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: .6rem; border: 1px dashed var(--perigo); border-radius: 8px; }
+.colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.atributos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-bottom: 1rem; }
+.atributo { display: flex; flex-direction: column; align-items: center; padding: .4rem; border: 1px solid var(--borda); border-radius: 8px; font-size: .75rem; color: var(--suave); }
+.atributo .mod { font: inherit; font-size: 1.5rem; color: var(--ouro); background: none; border: 0; cursor: pointer; padding: 0; font-variant-numeric: tabular-nums; }
+.atributo .campo { text-align: center; width: 4rem; padding: .1rem; }
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li { display: flex; align-items: center; gap: .5rem; padding: .25rem 0; }
+.prof { background: none; border: 0; color: var(--ouro); font-size: 1.15rem; min-width: 32px; min-height: 32px; cursor: pointer; padding: 0; }
+.prof:disabled { cursor: default; }
+.link { background: none; border: 0; color: var(--texto); font: inherit; cursor: pointer; text-align: left; padding: 0; }
+.link:hover { color: var(--ouro); }
+.link b { display: inline-block; width: 2.2rem; color: var(--ouro); font-variant-numeric: tabular-nums; }
+.tabela { width: 100%; border-collapse: collapse; margin-bottom: .6rem; }
+.tabela th { text-align: left; font-size: .75rem; color: var(--suave); font-weight: normal; padding: .2rem; }
+.tabela td { padding: .2rem; }
+.tabela td:nth-child(2) { width: 5rem; }
+.acoes { white-space: nowrap; width: 1%; }
+.acoes .botao { padding: .4rem .6rem; }
+.moedas { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+
+.rolagem {
+  position: fixed; left: 50%; bottom: calc(1.5rem + var(--nav-altura) + var(--seguro-baixo));
+  transform: translateX(-50%); z-index: var(--z-flutuante);
+  display: flex; flex-direction: column; align-items: center; min-width: 190px;
+  padding: .85rem 1.4rem; background: var(--painel); border: 2px solid var(--ouro); border-radius: var(--raio-grande);
+  box-shadow: 0 10px 40px var(--sombra), 0 0 30px var(--brilho); cursor: pointer;
+}
+.rolagem b { font-family: var(--fonte-titulo); font-size: 2.4rem; color: var(--ouro); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rolagem b.critico { color: var(--critico); text-shadow: 0 0 16px var(--brilho-intenso); }
+.rolagem b.falha { color: var(--perigo); }
+.rolagem .modo { font-size: .8rem; margin-top: .2rem; }
+.rolagem .modo.desvantagem { color: var(--perigo); }
+.rolagem .modo.vantagem { color: var(--sucesso); }
+.rolagem .aviso-rolagem { color: var(--alerta); font-size: .78rem; max-width: 260px; text-align: center; }
+
+/* Dados de Vida e Recursos */
+.dv { background: var(--painel-2); border: 1px solid var(--borda); border-radius: 10px; padding: .8rem .9rem; margin-bottom: .8rem; }
+.dv-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.dv-conta { font-size: 1.15rem; }
+.dv-conta b { font-size: 1.6rem; color: var(--ouro); }
+.dv-conta i { color: var(--suave); }
+.dv-dados { display: flex; flex-wrap: wrap; gap: .3rem; margin: .6rem 0; }
+.dv-dados span { width: 1.15rem; height: 1.15rem; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.dv-cheio { background: var(--ouro); }
+.dv-gasto { background: var(--borda); opacity: .55; }
+.dv-botoes { display: flex; flex-wrap: wrap; gap: .4rem; }
+.dv-config { display: flex; gap: .8rem; margin-top: .6rem; flex-wrap: wrap; }
+.dv-config label { display: flex; align-items: center; gap: .4rem; color: var(--suave); }
+.dv-config .campo { width: 5rem; }
+.dv-msg { margin: .6rem 0 0; color: var(--suave); font-style: italic; }
+
+.recursos-topo { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.recursos .linha { margin-top: 0; }
+.rec-sub { font-size: 1rem; margin: 1rem 0 .4rem; color: var(--ouro); }
+.espacos { display: grid; gap: .45rem; }
+.espaco-linha { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+.espaco-nome { min-width: 5.5rem; }
+.espaco-pips { display: inline-flex; gap: .35rem; flex-wrap: wrap; }
+.pip { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--ouro); padding: 0; cursor: pointer; background: var(--ouro); box-shadow: 0 0 8px var(--brilho); }
+.pip.gasto { background: transparent; box-shadow: none; opacity: .5; }
+.pip:disabled { cursor: default; }
+.espacos-config { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .4rem; margin: .6rem 0; }
+.conc { display: flex; gap: .5rem; }
+.conc .campo { flex: 1; }
+.habilidades { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; gap: .45rem; }
+.habilidades li { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; background: var(--painel-2); border: 1px solid var(--borda); border-radius: 8px; padding: .5rem .7rem; }
+.habilidades .espaco-pips { margin-left: auto; }
+.hab-nova { display: flex; gap: .5rem; flex-wrap: wrap; }
+.hab-nova .campo:first-child { flex: 1 1 12rem; }
+.hab-nova input[type="number"] { width: 4.5rem; }
+
+/* Condições */
+.secao.condicoes.com-condicao { border-color: var(--perigo); }
+.exaustao { max-width: 380px; margin-top: .8rem; }
+.condicoes-ativas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .6rem; margin-top: .8rem; }
+.condicao { padding: .6rem .8rem; border: 1px solid var(--perigo); border-radius: 8px; background: var(--fundo); }
+.condicao strong { color: var(--ouro); }
+.condicao ul { margin: .3rem 0 0; padding-left: 1.1rem; font-size: .85rem; }
+.condicao-tag { border-color: var(--perigo); color: var(--perigo); background: var(--perigo-fundo); }
+
+/* ---------- Combate & Iniciativa ---------- */
+.turnos { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.turnos .linha { margin-top: 0; }
+.rodada-num { display: block; font-family: var(--fonte-titulo); font-size: 2.2rem; color: var(--ouro); }
+.vez { margin: .6rem 0 0; }
+.combate { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
+.combatente {
+  position: relative; display: grid; grid-template-columns: 4rem 1fr auto auto; gap: .6rem; align-items: center;
+  padding: .65rem; border: 1px solid var(--borda); border-radius: 10px; background: var(--fundo);
+}
+.combatente.pj { border-left: 4px solid var(--ouro); }
+.combatente.vez-atual { border-color: var(--ouro); }
+.combatente.vez-atual::before {
+  content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 18px var(--brilho-intenso), inset 0 0 10px var(--brilho);
+  animation: pulso-runico 2.4s ease-in-out infinite;
+}
+.combatente.caido { opacity: .55; }
+.combatente .ini { text-align: center; font-size: 1.3rem; font-family: var(--fonte-titulo); font-variant-numeric: tabular-nums; }
+.combatente .info { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.combatente .nome { font-size: 1.05rem; padding: .2rem .4rem; }
+.combatente .cond { font-size: .85rem; padding: .2rem .4rem; }
+.combatente .vida { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
+.mostrar-jogadores { display: flex; gap: .8rem; align-items: center; padding: .8rem 1rem; margin-bottom: 1rem; cursor: pointer; border: 1px dashed var(--borda); border-radius: 10px; }
+.mostrar-jogadores.ligado { border-style: solid; border-color: var(--ouro); }
+.mostrar-jogadores input { width: 1.2rem; height: 1.2rem; }
+.mostrar-jogadores span { display: flex; flex-direction: column; }
+.mostrar-jogadores small { color: var(--suave); font-size: .8rem; }
+.acoes-combatente { display: flex; flex-direction: column; gap: .3rem; }
+.acoes-combatente .botao { padding: .35rem .6rem; }
+.visao-jogador .combatente { grid-template-columns: 2rem 1fr auto; }
+.visao-jogador .marcador { color: var(--ouro); font-size: 1.2rem; text-align: center; }
+.estado { padding: .2rem .7rem; border-radius: 999px; font-size: .85rem; border: 1px solid currentColor; }
+.estado.ileso { color: var(--sucesso); background: var(--sucesso-fundo); }
+.estado.ferido { color: var(--alerta); background: var(--alerta-fundo); }
+.estado.muito-ferido { color: var(--perigo); background: var(--perigo-fundo); }
+.estado.caido { color: var(--suave); }
+
+/* ---------- Calendário ---------- */
+.lua { display: block; filter: drop-shadow(0 0 6px rgba(240, 230, 200, .25)); }
+.hoje { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
+.hoje-info h2 { margin: .1rem 0 .3rem; }
+.hoje-linha { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .5rem; }
+.nota-lua { margin: .3rem 0; font-style: italic; }
+.nota-lua.mestre { font-style: normal; color: var(--suave); font-size: .9rem; }
+.controles-tempo .periodos { margin-top: .8rem; }
+.ajustes { margin-top: 1rem; }
+.ajustes summary { cursor: pointer; color: var(--suave); margin-bottom: .6rem; }
+.nav-lua { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nav-lua h2 { margin: 0; text-align: center; }
+.centralizado { text-align: center; margin: .4rem 0 0; }
+.grade-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; margin-top: 1rem; }
+.dia {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: .2rem;
+  padding: .45rem .2rem; border-radius: 8px; border: 1px solid var(--borda); background: var(--fundo);
+  color: var(--texto); font: inherit; cursor: pointer;
+}
+.dia:hover { border-color: var(--ouro); }
+.dia .num { font-size: .8rem; color: var(--suave); }
+.dia.passado { opacity: .55; }
+.dia.cheia { border-color: color-mix(in srgb, var(--ouro) 50%, var(--borda)); }
+.dia.hoje { border: 2px solid var(--destaque); box-shadow: 0 0 0 2px var(--brilho); opacity: 1; }
+.dia.hoje .num { color: var(--ouro); font-weight: bold; }
+.dia.selecionado { background: var(--painel); border-color: var(--ouro); }
+.dia .marcas { display: flex; gap: 2px; position: absolute; top: 4px; right: 4px; }
+.dia .marcas i { width: 6px; height: 6px; border-radius: 50%; background: var(--ouro); }
+.dia .marcas i.oculta { background: var(--suave); }
+.legenda { display: flex; flex-wrap: wrap; gap: .3rem .9rem; justify-content: center; margin-top: .8rem; }
+.dia-topo { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.dia-topo h2 { margin: 0; }
+.eventos { list-style: none; padding: 0; margin: .8rem 0; display: flex; flex-direction: column; gap: .5rem; }
+.eventos li { padding: .6rem .8rem; border: 1px solid var(--borda); border-radius: 8px; background: var(--fundo); }
+.eventos li.oculto { border-style: dashed; }
+.eventos li p { margin: .3rem 0; white-space: pre-wrap; }
+.novo-evento { display: flex; flex-direction: column; gap: .5rem; border-top: 1px solid var(--borda); padding-top: .8rem; }
+.novo-evento h3 { margin: 0; font-family: var(--fonte-titulo); color: var(--ouro); font-size: 1rem; }
+.hoje-barovia {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; padding: .7rem 1rem; text-decoration: none; color: var(--texto);
+  border: 1px solid var(--borda); border-radius: 12px; background: var(--painel);
+}
+.hoje-barovia:hover { border-color: var(--ouro); }
+.hoje-barovia span { display: flex; flex-direction: column; }
+.hoje-barovia small { color: var(--suave); font-size: .8rem; }
+.hoje-barovia strong { font-family: var(--fonte-titulo); color: var(--ouro); }
+
+/* ---------- Magias ---------- */
+.personagem-magias { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+.personagem-magias .rotulo { min-width: 260px; flex: 1; }
+.personagem-magias .abas { margin: 0; align-items: center; }
+.titulo-nivel { margin: 1.4rem 0 .6rem; font-size: 1.2rem; border-bottom: 1px solid var(--borda); padding-bottom: .3rem; position: relative; }
+.lista.magias { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.cartao.magia { padding: 0; align-items: stretch; justify-content: flex-start; min-height: 0; cursor: default; }
+.cartao.magia:hover { transform: none; }
+.magia-corpo { display: flex; flex-direction: column; gap: .25rem; text-align: left; padding: .8rem 1rem; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.magia-corpo small { color: var(--suave); font-size: .8rem; text-align: left; }
+.magia-corpo strong { text-align: left; }
+.magia-corpo .nome-en { font-style: italic; margin-top: -.2rem; }
+.cartao.magia.conhecida { border-color: color-mix(in srgb, var(--ouro) 60%, var(--borda)); }
+.cartao.magia.preparada { border-color: var(--ouro); box-shadow: inset 3px 0 0 var(--ouro); }
+.marcar-magia { display: flex; gap: .4rem; padding: 0 1rem .8rem; }
+.marcar-magia .chip { font-size: .78rem; padding: .2rem .65rem; min-height: 32px; }
+.marcar-magia .chip:disabled { cursor: default; opacity: .7; }
+.ficha-magia { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0 1rem; margin: .8rem 0; }
+.escala { font-size: .9rem; color: var(--suave); margin: .3rem 0; }
+.texto-original { margin-top: .8rem; font-size: .9rem; }
+.texto-original summary { cursor: pointer; color: var(--suave); }
+.creditos { margin-top: 2rem; text-align: center; }
+.magias-ficha { display: flex; flex-direction: column; gap: .6rem; padding: .8rem; border: 1px solid var(--borda); border-radius: 8px; background: var(--fundo); }
+.magias-ficha .linha { margin: 0; align-items: center; }
+.grupo-magias { display: flex; flex-direction: column; gap: .3rem; }
+
+/* ---------- Encontros ---------- */
+.enc .linha { justify-content: flex-start; margin-top: .8rem; }
+.enc .topo .linha { margin-top: 0; }
+.enc-dif { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-bottom: .6rem; }
+.enc-dif .botao { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .6rem .3rem; }
+.enc-dif small { color: var(--suave); }
+.enc-resultado { border-width: 2px; }
+.enc-cab { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.enc-selo { color: #1a1208; font-weight: 700; padding: .2rem .7rem; border-radius: 999px; font-size: .85rem; }
+.enc-lista { list-style: none; margin: .6rem 0; padding: 0; display: grid; gap: .45rem; }
+.enc-lista li { background: var(--painel-2); border: 1px solid var(--borda); border-radius: 8px; padding: .55rem .7rem; display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline; }
+.enc-meta { color: var(--suave); font-size: .85rem; margin-left: auto; }
+
+/* ---------- Breakpoints consolidados ---------- */
+@media (max-width: 900px) {
+  .colunas { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .heroi { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .heroi .d20-rolavel { order: -1; }
+  .heroi .dado { width: 120px; height: 120px; }
+  .modulos { grid-template-columns: 1fr; }
+  .fichas-entrada { grid-template-columns: repeat(2, 1fr); }
+  .lista.magias { grid-template-columns: 1fr; }
+  .personagem-magias .abas { flex-wrap: wrap; overflow: visible; }
+  .numeros, .pv { grid-template-columns: repeat(3, 1fr); }
+  .ajuste { grid-column: 1 / -1; }
+  .ajuste .campo { flex: 1; width: auto; }
+  .moedas { grid-template-columns: repeat(5, 1fr); gap: .3rem; }
+  .moedas .campo { padding: .4rem .2rem; text-align: center; }
+  .tabela thead { display: none; }
+  .tabela tr { display: grid; grid-template-columns: 1fr 4.5rem auto; gap: .3rem; padding: .4rem 0; border-bottom: 1px solid var(--borda); }
+  .tabela td { padding: 0; }
+  .tabela td:nth-child(3) { grid-column: 1 / 3; }
+  .tabela td:nth-child(2) { width: auto; }
+  .pip { width: 2.35rem; height: 2.35rem; }
+  .espacos-config { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .dv-botoes .botao { flex: 1 1 auto; }
+  .recursos-topo .linha { width: 100%; }
+  .recursos-topo .linha .botao { flex: 1; }
+  .habilidades .espaco-pips { margin-left: 0; width: 100%; }
+  .combate:not(.visao-jogador) .combatente {
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    grid-template-areas: "ini info acoes" "vida vida vida";
+  }
+  .combate:not(.visao-jogador) .combatente > .ini { grid-area: ini; align-self: start; font-size: 1.1rem; padding: .3rem 0; }
+  .combate:not(.visao-jogador) .combatente > .info { grid-area: info; }
+  .combate:not(.visao-jogador) .combatente > .vida { grid-area: vida; flex-direction: row; align-items: center; justify-content: space-between; }
+  .combate:not(.visao-jogador) .combatente > .acoes-combatente { grid-area: acoes; flex-direction: column; align-self: start; }
+  .combatente > * { min-width: 0; }
+  .combatente .ajuste { flex: 1; max-width: 240px; grid-column: auto; }
+  .combatente .ajuste .campo { min-width: 0; }
+  .chips .add-condicao { max-width: 100%; }
+  .visao-jogador .combatente { grid-template-columns: 1.6rem 1fr auto; }
+  .visao-jogador .combatente .vida { grid-column: 3; }
+  .turnos { flex-direction: column; align-items: stretch; text-align: center; }
+  .turnos .linha { justify-content: center; }
+  .hoje { flex-direction: column; text-align: center; }
+  .hoje .lua { width: 96px; height: 96px; }
+  .hoje-linha { justify-content: center; }
+  .grade-dias { gap: .2rem; }
+  .dia { padding: .3rem 0; border-radius: 4px; }
+  .dia .num { font-size: .7rem; }
+  .dia .lua { width: 20px; height: 20px; }
+  .legenda { font-size: .75rem; }
+  .enc-dif { grid-template-columns: repeat(2, 1fr); }
+  .enc-meta { margin-left: 0; flex-basis: 100%; }
+}
+
+@media (max-width: 380px) {
+  .numeros, .pv { grid-template-columns: repeat(2, 1fr); }
+  .fichas-entrada { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1280px) {
+  .modulos { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Minha Mesa: painel mobile-first do jogador ---------- */
+.minha-mesa { display: grid; gap: 1rem; margin: 1.2rem 0 1.5rem; }
+.minha-mesa-cabecalho { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.minha-mesa-cabecalho h2 { margin: .1rem 0; color: var(--ouro); font-family: var(--fonte-titulo); font-size: 1.7rem; }
+.minha-mesa-cabecalho p { margin: .2rem 0 0; }
+.sobrelinha { color: var(--ouro); font-size: .68rem; font-weight: 800; letter-spacing: .12em; margin: 0 0 .2rem; }
+.minha-mesa-personagem { display: grid; gap: 1rem; padding: 1rem; border-color: color-mix(in srgb, var(--ouro) 25%, var(--borda)); }
+.minha-mesa-personagem-topo { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+.minha-mesa-avatar { flex: 0 0 54px; width: 54px; height: 54px; display: grid; place-items: center; overflow: hidden; border-radius: 16px; border: 1px solid var(--ouro); background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--ouro) 28%, var(--painel)), var(--painel-2)); color: var(--ouro); font: 700 1.15rem var(--fonte-titulo); }
+.minha-mesa-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.minha-mesa-identidade { flex: 1; min-width: 0; }
+.minha-mesa-identidade h3 { margin: .05rem 0; font: 700 1.25rem var(--fonte-titulo); overflow-wrap: anywhere; }
+.minha-mesa-identidade p { margin: 0; color: var(--suave); font-size: .78rem; }
+.minha-mesa-resumo { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .65rem; align-items: center; }
+.minha-mesa-pv { min-width: 0; }
+.minha-mesa-pv-linha { display: flex; justify-content: space-between; gap: .5rem; font-size: .75rem; }
+.minha-mesa-pv-linha > span, .minha-mesa-defesa > span { color: var(--suave); font-size: .65rem; letter-spacing: .08em; font-weight: 800; }
+.minha-mesa-pv-linha strong { color: var(--texto); font-variant-numeric: tabular-nums; }
+.minha-mesa-pv-linha small { color: var(--suave); font-size: .68rem; font-weight: 500; }
+.minha-mesa-pv-trilho { height: 8px; overflow: hidden; border-radius: 99px; background: var(--painel-2); margin-top: .38rem; }
+.minha-mesa-pv-trilho span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7d3437, #bf7651); transition: width .35s ease; }
+.minha-mesa-temp { display: block; color: #78b9a2; margin-top: .2rem; font-size: .68rem; }
+.minha-mesa-defesa { display: grid; justify-items: center; gap: .15rem; min-width: 48px; padding: .4rem .55rem; border: 1px solid var(--borda); border-radius: 10px; background: var(--painel-2); }
+.minha-mesa-defesa strong { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.minha-mesa-atributos { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: .35rem; }
+.minha-mesa-atributos > div { display: grid; justify-items: center; gap: .15rem; padding: .45rem .15rem; border: 1px solid var(--borda); border-radius: 9px; background: color-mix(in srgb, var(--painel-2) 72%, transparent); }
+.minha-mesa-atributos span { color: var(--suave); font-size: .62rem; font-weight: 800; }
+.minha-mesa-atributos strong { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.minha-mesa-estados { display: flex; flex-wrap: wrap; gap: .35rem; }
+.minha-mesa-condicao { padding: .25rem .55rem; border-radius: 999px; border: 1px solid color-mix(in srgb, #c77b52 45%, var(--borda)); background: color-mix(in srgb, #8b4a39 16%, var(--painel)); color: #e4b49c; font-size: .7rem; }
+.minha-mesa-condicao.is-concentracao { border-color: color-mix(in srgb, #8b7bc4 55%, var(--borda)); color: #c2b6ed; }
+.minha-mesa-acoes { display: flex; gap: .6rem; flex-wrap: wrap; padding-top: .75rem; border-top: 1px solid var(--borda); }
+.minha-mesa-acoes a { display: inline-flex; align-items: center; gap: .35rem; color: var(--ouro); font-size: .78rem; text-decoration: none; }
+.minha-mesa-combate { display: flex; align-items: center; gap: .75rem; padding: .8rem; border: 1px solid color-mix(in srgb, #b55b49 55%, var(--borda)); background: color-mix(in srgb, #743b35 14%, var(--painel)); border-radius: var(--raio-grande); }
+.minha-mesa-combate-icone { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; color: #e0a48e; background: color-mix(in srgb, #a64f43 20%, var(--painel-2)); }
+.minha-mesa-combate-info { flex: 1; min-width: 0; display: grid; gap: .1rem; }
+.minha-mesa-combate-info strong { font-size: .85rem; }
+.minha-mesa-combate-info span { font-size: .75rem; color: var(--suave); }
+.minha-mesa-combate.sua-vez { border-color: color-mix(in srgb, var(--ouro) 78%, var(--borda)); background: color-mix(in srgb, var(--ouro) 12%, var(--painel)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ouro) 18%, transparent), 0 0 24px color-mix(in srgb, var(--ouro) 12%, transparent); }
+.minha-mesa-combate.sua-vez .minha-mesa-combate-icone { color: var(--ouro); background: color-mix(in srgb, var(--ouro) 18%, var(--painel-2)); animation: pulso-runico 1.8s ease-in-out infinite; }
+.minha-mesa-combate.sua-vez .minha-mesa-combate-info strong { color: var(--ouro); }
+.minha-mesa-vazio { display: grid; justify-items: center; gap: .45rem; padding: 1.5rem; color: var(--suave); }
+.minha-mesa-vazio strong { color: var(--texto); }
+.minha-mesa-vazio p { margin: 0; font-size: .85rem; }
+
+/* ---------- Recursos de classe ---------- */
+.recursos-classe-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: .65rem; }
+.recurso-classe-card { display: grid; gap: .5rem; padding: .75rem; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--painel-2); }
+.recurso-classe-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.recurso-classe-topo strong { font-size: .9rem; }
+.recurso-classe-topo small { color: var(--suave); font-size: .66rem; text-align: right; }
+.recurso-classe-card p { margin: 0; color: var(--suave); font-size: .72rem; line-height: 1.4; }
+.recurso-pips { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+.recurso-pips b { margin-left: auto; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.recurso-pip { width: 22px; height: 22px; border: 2px solid var(--ouro); border-radius: 50%; background: transparent; cursor: pointer; transition: transform .15s, background .15s; }
+.recurso-pip.disponivel { background: color-mix(in srgb, var(--ouro) 78%, transparent); box-shadow: 0 0 8px var(--brilho); }
+.recurso-pip.gasto { opacity: .5; background: transparent; }
+.recurso-pip:active:not(:disabled) { transform: scale(.88); }
+.recurso-pip:disabled { cursor: default; }
+.recurso-passivo { color: var(--ouro); font-size: .75rem; }
+@media (max-width: 420px) {
+  .minha-mesa-cabecalho { align-items: flex-start; flex-direction: column; }
+  .minha-mesa-personagem-topo { flex-wrap: wrap; }
+  .minha-mesa-personagem-topo > .botao { margin-left: auto; }
+  .minha-mesa-resumo { grid-template-columns: minmax(0,1fr) auto; }
+  .minha-mesa-pv { grid-column: 1 / -1; }
+  .minha-mesa-defesa { min-width: 70px; }
+  .minha-mesa-combate { flex-wrap: wrap; }
+  .minha-mesa-combate > .botao { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .minha-mesa-pv-trilho span, .recurso-pip, .minha-mesa-combate.sua-vez .minha-mesa-combate-icone { transition: none; animation: none; }
+}
+
+/* ---------- Central de combate desktop-first ---------- */
+.painel-iniciativa { width: min(100%, 1680px); max-width: 1680px; display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(300px, .85fr); align-items: start; gap: 1rem; }
+.painel-iniciativa > .topo,
+.painel-iniciativa > .iniciativa-alerta,
+.painel-iniciativa > .iniciativa-visibilidade,
+.painel-iniciativa > .solicitacoes-mestre,
+.painel-iniciativa > .secao:not(.iniciativa-resumo):not(.iniciativa-combatentes):not(.iniciativa-adicionar),
+.painel-iniciativa > .relogios-widget,
+.painel-iniciativa > .erro { grid-column: 1 / -1; }
+.painel-iniciativa > .iniciativa-resumo { grid-column: 1 / -1; }
+.painel-iniciativa > .iniciativa-combatentes { grid-column: 1; grid-row: auto; min-width: 0; }
+.painel-iniciativa > .iniciativa-adicionar { grid-column: 2; grid-row: auto; position: sticky; top: calc(var(--topo-altura) + 1rem); align-self: start; }
+.atalhos-mestre { margin: .55rem 0 0; color: var(--suave); font-size: .72rem; }
+.atalhos-mestre kbd { display: inline-block; padding: .1rem .35rem; margin: 0 .08rem; border: 1px solid var(--borda); border-bottom-width: 2px; border-radius: 5px; background: var(--painel-2); color: var(--texto); font: inherit; }
+.painel-iniciativa .combatente { transition: border-color .18s, box-shadow .18s, transform .18s; }
+.painel-iniciativa .combatente.vez-atual { transform: translateX(2px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ouro) 25%, transparent), 0 10px 28px color-mix(in srgb, var(--ouro) 8%, transparent); }
+.painel-iniciativa .iniciativa-adicionar .grade-campos { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1050px) {
+  .painel-iniciativa { display: block; }
+  .painel-iniciativa > .iniciativa-adicionar { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .painel-iniciativa .combatente { transition: none; }
+}
+
+/* Resumo compacto do ataque principal na HUD mobile. */
+.hud-ataque-principal{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.4rem .7rem;margin:.2rem .45rem .45rem;border:1px solid var(--borda,rgba(255,255,255,.1));border-radius:10px;background:rgba(255,255,255,.035);font-size:.78rem;min-width:0}
+.hud-ataque-principal span{display:flex;align-items:center;gap:.35rem;font-weight:650;min-width:0}
+.hud-ataque-principal b{color:var(--destaque,#d7b16b);font-variant-numeric:tabular-nums}
+.hud-ataque-principal small{color:var(--texto-suave,#aaa);font-size:.72rem}
+
+.minha-mesa-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:.8rem}
+.minha-mesa-ataque{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.45rem .6rem;border:1px solid var(--borda);border-radius:9px;background:var(--painel-2);font-size:.76rem}
+.minha-mesa-ataque span{display:flex;align-items:center;gap:.3rem;font-weight:650;min-width:0}
+.minha-mesa-ataque b{color:var(--ouro);font-variant-numeric:tabular-nums}
+.minha-mesa-ataque small{color:var(--suave);font-size:.68rem}
+
+.caracteristicas-lista,.evolucoes-lista{display:grid;gap:.45rem}
+.caracteristica-desbloqueada{display:flex;align-items:center;gap:.65rem;padding:.55rem .65rem;border:1px solid var(--borda);border-radius:9px;background:var(--painel-2)}
+.caracteristica-nivel{font-size:.63rem;font-weight:800;letter-spacing:.05em;color:var(--ouro);flex:0 0 auto}
+.caracteristica-desbloqueada strong{font-size:.82rem}
+.talentos-lista{display:flex;gap:.4rem;flex-wrap:wrap}
+.talento-ficha{padding:.35rem .6rem;border:1px solid var(--borda);border-radius:99px;background:var(--painel-2);font-size:.77rem}
+.talento-ficha small{color:var(--suave)}
+.evolucao-registro{display:grid;gap:.3rem;padding:.65rem;border:1px solid var(--borda);border-radius:10px;background:var(--painel-2)}
+.evolucao-registro>strong{display:flex;justify-content:space-between;gap:.5rem;font-size:.85rem}
+.evolucao-registro>strong span{color:var(--sucesso)}
+.evolucao-registro small,.evolucao-registro p{margin:0;color:var(--suave);font-size:.75rem;line-height:1.45}

@@ -7,7 +7,7 @@ import Topo from "../../components/Topo";
 import { api, useColecao, useSessao } from "../../lib/cliente";
 import { CLASSES_CONJURADORAS, ESCOLAS, nomeNivel } from "../../lib/dnd";
 
-const NIVEIS = [0, 1, 2, 3, 4, 5];
+const NIVEIS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 const semAcento = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export default function Magias() {
@@ -55,14 +55,19 @@ export default function Magias() {
   async function alternar(campo, magiaId) {
     if (!podeMarcar) return;
     const atual = personagem[campo] || [];
-    const novo = atual.includes(magiaId) ? atual.filter((x) => x !== magiaId) : [...atual, magiaId];
-    // Preparar uma magia também a marca como conhecida.
+    const removendo = atual.includes(magiaId);
+    const novo = removendo ? atual.filter((x) => x !== magiaId) : [...atual, magiaId];
     const corpo = { [campo]: novo };
-    if (campo === "magiasPreparadas" && !atual.includes(magiaId) && !conhecidas.has(magiaId)) {
+    // Preparar uma magia também a marca como conhecida.
+    if (campo === "magiasPreparadas" && !removendo && !conhecidas.has(magiaId)) {
       corpo.magiasConhecidas = [...(personagem.magiasConhecidas || []), magiaId];
     }
+    // Desmarcar de conhecidas também remove de preparadas (evita estado órfão).
+    if (campo === "magiasConhecidas" && removendo && preparadas.has(magiaId)) {
+      corpo.magiasPreparadas = (personagem.magiasPreparadas || []).filter((x) => x !== magiaId);
+    }
     try {
-      await api(`/api/dados/fichas/${personagem.id}`, "PUT", corpo);
+      await api(`/api/dados/fichas/${personagem.id}`, "PATCH", corpo);
     } catch (e) {
       setErro(e.message);
     }

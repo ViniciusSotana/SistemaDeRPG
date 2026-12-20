@@ -80,7 +80,7 @@ export default function Calendario() {
             {diasEmBarovia > 0 && <span>· Dia {diasEmBarovia} em Baróvia</span>}
           </p>
           {faseHoje.jogadores && <p className="nota-lua">{faseHoje.jogadores}</p>}
-          {mestre && faseHoje.mestre && <p className="nota-lua mestre">🔒 {faseHoje.mestre}</p>}
+          {mestre && estado.notasLuaMestre?.[faseHoje.indice] && <p className="nota-lua mestre">🔒 {estado.notasLuaMestre[faseHoje.indice]}</p>}
           <p className="suave-min">
             {faseHoje.indice !== 4 && proxCheia && <>🌕 Próxima lua cheia em {proxCheia} {proxCheia === 1 ? "dia" : "dias"}. </>}
             {faseHoje.indice !== 0 && proxNova && <>🌑 Próxima lua nova em {proxNova} {proxNova === 1 ? "dia" : "dias"}.</>}

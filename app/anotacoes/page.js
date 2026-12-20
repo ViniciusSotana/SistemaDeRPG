@@ -5,7 +5,7 @@ const CAMPOS = [
   { chave: "titulo", rotulo: "Título", largo: true },
   { chave: "sessaoNum", rotulo: "Sessão nº", tipo: "numero" },
   { chave: "texto", rotulo: "Texto", tipo: "area", linhas: 10, largo: true },
-  { chave: "privada", rotulo: "Anotação privada", tipo: "marcar", dica: "só você vai ver" },
+  { chave: "privada", rotulo: "Anotação privada", tipo: "marcar", dica: "marque para que só você veja esta nota" },
 ];
 
 const data = (iso) => (iso ? new Date(iso).toLocaleDateString("pt-BR") : "");

@@ -1,629 +1,546 @@
 "use client";
-// Ficha de personagem de D&D 5e.
-// O dono (ou o mestre) edita e tudo é salvo sozinho. Os outros veem em modo leitura.
+// Ficha do Personagem 2.0 — Mobile-first, tela 100% limpa (só HUD de combate + 5 abas).
+// Autosave via PATCH por diff (sujosRef) evita sobrescrever PV alterado pelo Mestre.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import Topo from "../../../components/Topo";
-import ImagemCampo from "../../../components/ImagemCampo";
-import MagiasDaFicha from "../../../components/MagiasDaFicha";
-import Dado from "../../../components/Dado";
-import { api, bonusProficiencia, comSinal, modificador, rolar, useAtraso, useEventos, useJogadores, useSessao } from "../../../lib/cliente";
-import { ATRIBUTOS, CLASSES, CONDICOES, EXAUSTAO, MOEDAS, PERICIAS, efeitosNaRolagem, espacosPorClasse } from "../../../lib/dnd";
-
-// Altera um valor dentro do objeto usando um "caminho", ex.: "atributos.for".
-function comValor(obj, caminho, valor) {
-  const copia = structuredClone(obj);
-  const partes = caminho.split(".");
-  let alvo = copia;
-  for (const p of partes.slice(0, -1)) alvo = alvo[p] = alvo[p] ?? {};
-  alvo[partes.at(-1)] = valor;
-  return copia;
-}
+import CabecalhoCombate from "../../../components/ficha/CabecalhoCombate";
+import AbasFicha from "../../../components/ficha/AbasFicha";
+import AbaCombate from "../../../components/ficha/AbaCombate";
+import AbaAtributos from "../../../components/ficha/AbaAtributos";
+import AbaMagias from "../../../components/ficha/AbaMagias";
+import AbaMochila from "../../../components/ficha/AbaMochila";
+import AbaPerfil from "../../../components/ficha/AbaPerfil";
+import SheetVida from "../../../components/ficha/SheetVida";
+import SheetRolagem from "../../../components/ficha/SheetRolagem";
+import SheetDadoFisico from "../../../components/ficha/SheetDadoFisico";
+import OverlayStatus from "../../../components/ficha/OverlayStatus";
+import Modal from "../../../components/Modal";
+import { api, modificador, useAtraso, useEventos, useJogadores, useSessao } from "../../../lib/cliente";
+import { efeitosNaRolagem, normalizarFicha } from "../../../lib/dnd";
+import { dobrarDados, rolarExpressao } from "../../../lib/dados";
+import { TEMAS, aplicarTema } from "../../../lib/temas";
 
 export default function FichaPagina() {
   const { id } = useParams();
+  const router = useRouter();
   const sessao = useSessao();
   const jogadores = useJogadores();
-  const router = useRouter();
+
   const [f, setF] = useState(null);
+  const [aba, setAba] = useState("combate");
   const [erro, setErro] = useState("");
-  const [status, setStatus] = useState("");
+  const [salvoEstado, setSalvoEstado] = useState("ok"); // ok | salvando | erro
+  const [modoRolagem, setModoRolagem] = useState("normal");
+  const [usarInsp, setUsarInsp] = useState(false);
   const [rolagem, setRolagem] = useState(null);
-  const [ajustePv, setAjustePv] = useState("");
-  const [msgDv, setMsgDv] = useState("");
-  const [msgDescanso, setMsgDescanso] = useState("");
-  const [msgConc, setMsgConc] = useState("");
-  const [novaHab, setNovaHab] = useState({ nome: "", max: 1, recarga: "longo" });
-  const [confirmando, setConfirmando] = useState(false);
+  const [sheetVida, setSheetVida] = useState(false);
+  const [alertaConc, setAlertaConc] = useState(null);
+  const [menuAberto, setMenuAberto] = useState(false);
+  const [toast, setToast] = useState("");
+  const [somAtivo, setSomAtivo] = useState(false);
+  const [combateAtivo, setCombateAtivo] = useState(false);
+  const [modoDados, setModoDados] = useState("fisico");
+  const [entradaFisica, setEntradaFisica] = useState(null);
 
-  const editavel = !!f?._podeEditar;
+  const sujosRef = useRef({});
+  const timerToast = useRef(null);
 
-  // Contadores de edição: "editadas" sobe a cada mudança; "salvas" acompanha o que já foi gravado.
-  // Enquanto houver edição não salva, não trocamos a ficha pela versão do servidor (para não perder o que foi digitado).
-  const editadas = useRef(0);
-  const salvas = useRef(0);
-  const carregar = useCallback(() =>
-    api(`/api/dados/fichas/${id}`)
-      .then((d) => { if (salvas.current === editadas.current) setF(d); })
-      .catch((e) => setErro(e.message)), [id]);
+  useEffect(() => () => clearTimeout(timerToast.current), []);
 
-  useEffect(() => { if (sessao) carregar(); }, [sessao, carregar]);
+  useEffect(() => {
+    try {
+      const salvo = window.localStorage.getItem("mesa-modo-dados");
+      if (salvo === "digital" || salvo === "fisico") setModoDados(salvo);
+    } catch {}
+  }, []);
 
-  // Tempo real: se outra pessoa mudar a ficha (ex.: o mestre aplicou dano no combate), atualiza na hora.
+  useEffect(() => {
+    try { window.localStorage.setItem("mesa-modo-dados", modoDados); } catch {}
+  }, [modoDados]);
+
+  useEffect(() => {
+    const onSom = (e) => setSomAtivo(!!e.detail?.tocando);
+    window.addEventListener("mesa-som-status", onSom);
+    return () => window.removeEventListener("mesa-som-status", onSom);
+  }, []);
+
+  const mostrarToast = useCallback((msg) => {
+    setToast(msg);
+    clearTimeout(timerToast.current);
+    timerToast.current = setTimeout(() => setToast(""), 3500);
+  }, []);
+
+  const carregar = useCallback(async () => {
+    try {
+      const dados = await api(`/api/dados/fichas/${id}`);
+      const norm = normalizarFicha(dados);
+      setF((atual) => {
+        if (!atual) return norm;
+        // Preserva apenas campos com edição local pendente (ainda não enviada).
+        const pend = sujosRef.current;
+        if (!Object.keys(pend).length) return norm;
+        return { ...norm, ...pend };
+      });
+      setErro("");
+    } catch (e) {
+      setErro(e.message);
+    }
+  }, [id]);
+
+  useEffect(() => {
+    if (!sessao) return;
+    carregar();
+    api("/api/iniciativa?visao=jogador").then((d) => setCombateAtivo(!!(d.ativo || d.estadoProtegido))).catch(() => setCombateAtivo(false));
+  }, [sessao, carregar]);
+
   useEventos((ev) => {
     if (ev.colecao === "fichas" || ev.tipo === "reconectado") carregar();
+    if (ev.colecao === "iniciativa" || ev.tipo === "turno" || ev.tipo === "reconectado") {
+      api("/api/iniciativa?visao=jogador").then((d) => setCombateAtivo(!!(d.ativo || d.estadoProtegido))).catch(() => setCombateAtivo(false));
+    }
   }, !!sessao);
 
-  const salvarDepois = useAtraso(async (ficha) => {
-    const versao = editadas.current;
+  const enviarPatch = useAtraso(async () => {
+    const patch = { ...sujosRef.current };
+    sujosRef.current = {};
+    if (!Object.keys(patch).length) return;
+    setSalvoEstado("salvando");
     try {
-      const { _podeEditar, ...corpo } = ficha;
-      await api(`/api/dados/fichas/${id}`, "PUT", corpo);
-      salvas.current = Math.max(salvas.current, versao);
-      setStatus("Salvo ✓");
-      // Nada novo foi digitado enquanto salvava? Então busca a versão do servidor
-      // (ela pode ter mudanças do mestre, como condições).
-      if (salvas.current === editadas.current) carregar();
+      await api(`/api/dados/fichas/${id}`, "PATCH", patch);
+      setSalvoEstado("ok");
     } catch (e) {
-      setStatus("Erro ao salvar: " + e.message);
+      // Devolve as chaves para retry na próxima alteração
+      sujosRef.current = { ...patch, ...sujosRef.current };
+      setSalvoEstado("erro");
+      setErro(e.message);
     }
-  }, 700);
+  }, 500);
 
-  function set(caminho, valor) {
-    if (!editavel) return;
-    const nova = comValor(f, caminho, valor);
-    editadas.current++;
-    setF(nova);
-    setStatus("Salvando…");
-    salvarDepois(nova);
-  }
+  const salvarVarios = useCallback((mudancas) => {
+    if (!f?._podeEditar) return false;
+    const controladosNoCombate = ["pvAtual", "pvTemp", "pvMax", "mortes", "condicoes", "exaustao", "concentracao", "dvAtuais", "curaMaosGastos"];
+    const solicitarAoMestre = !sessao?.mestre && combateAtivo;
+    const bloqueados = solicitarAoMestre
+      ? Object.fromEntries(Object.entries(mudancas).filter(([k]) => controladosNoCombate.includes(k)))
+      : {};
+    const diretos = Object.fromEntries(Object.entries(mudancas).filter(([k]) => !Object.hasOwn(bloqueados, k)));
 
-  if (erro) return <main className="centro"><p className="erro">{erro}</p></main>;
-  if (!sessao || !f) return <main className="centro"><p className="suave">Carregando…</p></main>;
-
-  const prof = bonusProficiencia(f.nivel);
-  const mod = (atr) => modificador(f.atributos?.[atr]);
-  const bonusPericia = (p) => mod(p.atr) + prof * (Number(f.pericias?.[p.id]) || 0);
-  const bonusResist = (atr) => mod(atr) + (f.resistencias?.[atr] ? prof : 0);
-  const percepcaoPassiva = 10 + bonusPericia(PERICIAS.find((p) => p.id === "percepcao"));
-
-  // Rola o d20 levando em conta as condições da ficha (vantagem, desvantagem ou falha automática).
-  // tipo: "teste", "ataque" ou "resistencia"; atr: atributo da resistência ("for", "des"…).
-  function rolarD20(nome, bonus, tipo = "teste", atr) {
-    const ef = efeitosNaRolagem(f.condicoes, f.exaustao, tipo, atr);
-    if (ef.falha.length) return setRolagem({ chave: Date.now(), nome, falhaAuto: true, motivos: ef.falha, avisos: ef.avisos });
-    // Vantagem e desvantagem juntas se anulam (regra do Livro do Jogador).
-    const modo = ef.vantagem.length && !ef.desvantagem.length ? "vantagem" : ef.desvantagem.length && !ef.vantagem.length ? "desvantagem" : "normal";
-    const a = rolar(20), b = rolar(20);
-    const d = modo === "vantagem" ? Math.max(a, b) : modo === "desvantagem" ? Math.min(a, b) : a;
-    const motivos = modo === "vantagem" ? ef.vantagem : modo === "desvantagem" ? ef.desvantagem : [];
-    const anuladas = ef.vantagem.length && ef.desvantagem.length
-      ? [`Vantagem (${ef.vantagem.join(", ")}) e desvantagem (${ef.desvantagem.join(", ")}) se anulam`] : [];
-    setRolagem({ chave: Date.now(), nome, d, dados: modo === "normal" ? [a] : [a, b], bonus, total: d + bonus, modo, motivos, avisos: [...anuladas, ...ef.avisos] });
-  }
-
-
-  // ----- Dados de Vida -----
-  // Fichas antigas só tinham o texto "1d8": o tipo vem dele e o total vem do nível.
-  const dvTipo = [6, 8, 10, 12].includes(Number(f.dvTipo)) ? Number(f.dvTipo)
-    : ([6, 8, 10, 12].includes(Number((String(f.dadosVida || "").match(/d(\d+)/) || [])[1])) ? Number(String(f.dadosVida).match(/d(\d+)/)[1]) : 8);
-  const dvTotal = Math.max(0, Number.isFinite(Number(f.dvTotal)) && f.dvTotal !== "" && f.dvTotal != null ? Number(f.dvTotal) : Number(f.nivel) || 1);
-  const dvAtuais = Math.min(dvTotal, Math.max(0, f.dvAtuais != null && f.dvAtuais !== "" ? Number(f.dvAtuais) : dvTotal));
-
-  // Grava vários campos de uma vez (uma única edição, um único salvamento).
-  function gravarVarios(pares) {
-    if (!editavel) return;
-    let nova = f;
-    for (const [caminho, valor] of Object.entries(pares)) nova = comValor(nova, caminho, valor);
-    editadas.current++;
-    setF(nova);
-    setStatus("Salvando…");
-    salvarDepois(nova);
-  }
-  const baseDv = (extra) => ({ dvTipo, dvTotal, dvAtuais, ...extra });
-
-  function mudarDv(delta) {
-    const novo = Math.min(dvTotal, Math.max(0, dvAtuais + delta));
-    if (novo === dvAtuais) return;
-    setMsgDv("");
-    gravarVarios(baseDv({ dvAtuais: novo }));
-  }
-  function mudarTotalDv(valor) {
-    const total = Math.max(0, Math.floor(Number(valor) || 0));
-    gravarVarios(baseDv({ dvTotal: total, dvAtuais: Math.min(dvAtuais, total), dadosVida: `${total}d${dvTipo}` }));
-  }
-  function mudarTipoDv(tipo) {
-    gravarVarios(baseDv({ dvTipo: Number(tipo), dadosVida: `${dvTotal}d${tipo}` }));
-  }
-  // Gasta 1 dado num descanso curto: rola o dado + mod. de Constituição e cura.
-  function gastarDvERolar() {
-    if (dvAtuais <= 0) return;
-    const d = rolar(dvTipo);
-    const cura = Math.max(0, d + mod("con"));
-    const pvMax = Number(f.pvMax) || 0;
-    const antes = Number(f.pvAtual) || 0;
-    const depois = pvMax ? Math.min(pvMax, antes + cura) : antes + cura;
-    setMsgDv(`d${dvTipo}: ${d} ${comSinal(mod("con"))} (Con) = ${cura} PV curados${depois - antes < cura ? ` (${depois - antes} couberam)` : ""}`);
-    gravarVarios(baseDv({ dvAtuais: dvAtuais - 1, pvAtual: depois }));
-  }
-
-  const condicoesAtivas = CONDICOES.filter((c) => (f.condicoes || []).includes(c.id));
-  const nivelExaustao = Number(f.exaustao) || 0;
-  function alternarCondicao(id) {
-    const atual = f.condicoes || [];
-    set("condicoes", atual.includes(id) ? atual.filter((x) => x !== id) : [...atual, id]);
-  }
-
-
-  // ----- Espaços de magia, habilidades e descansos -----
-  const espacos = f.espacos || {};
-  const circulos = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-  const maxEsp = (c) => Math.max(0, Number(espacos[c]?.max) || 0);
-  const usadosEsp = (c) => Math.min(maxEsp(c), Math.max(0, Number(espacos[c]?.usados) || 0));
-  const temEspacos = circulos.some((c) => maxEsp(c) > 0);
-  const tabelaClasse = espacosPorClasse(f.classe, f.nivel);
-  const ehBruxo = /bruxo/i.test(f.classe || "");
-  const habilidades = f.habilidades || [];
-
-  function usarEspaco(c, i) {
-    // Tocar num espaço cheio gasta aquele espaço; tocar num gasto devolve.
-    const livre = maxEsp(c) - usadosEsp(c);
-    const novo = i < livre ? usadosEsp(c) + 1 : Math.max(0, usadosEsp(c) - 1);
-    setMsgDescanso("");
-    gravarVarios({ [`espacos.${c}`]: { max: maxEsp(c), usados: Math.min(maxEsp(c), novo) } });
-  }
-  function editarMaxEspaco(c, valor) {
-    const max = Math.max(0, Math.min(9, Math.floor(Number(valor) || 0)));
-    gravarVarios({ [`espacos.${c}`]: { max, usados: Math.min(usadosEsp(c), max) } });
-  }
-  function preencherEspacos() {
-    if (!tabelaClasse) return setMsgDescanso("Essa classe não tem espaços de magia na tabela. Preencha à mão.");
-    const novo = {};
-    for (const c of circulos) novo[c] = { max: tabelaClasse.max[c] || 0, usados: Math.min(usadosEsp(c), tabelaClasse.max[c] || 0) };
-    setMsgDescanso(`Espaços preenchidos para ${f.classe} nível ${f.nivel}. Subclasses conjuradoras (Cavaleiro Místico, Trapaceiro Arcano) devem ser ajustadas à mão.`);
-    gravarVarios({ espacos: novo });
-  }
-  function usarHabilidade(i, delta) {
-    const lista = habilidades.map((h, k) => k !== i ? h : { ...h, usados: Math.min(Number(h.max) || 0, Math.max(0, (Number(h.usados) || 0) + delta)) });
-    gravarVarios({ habilidades: lista });
-  }
-  function adicionarHabilidade() {
-    if (!novaHab.nome.trim()) return;
-    const h = { id: Math.random().toString(36).slice(2, 8), nome: novaHab.nome.trim(), max: Math.max(1, Number(novaHab.max) || 1), usados: 0, recarga: novaHab.recarga };
-    gravarVarios({ habilidades: [...habilidades, h] });
-    setNovaHab({ nome: "", max: 1, recarga: novaHab.recarga });
-  }
-  function removerHabilidade(i) { gravarVarios({ habilidades: habilidades.filter((_, k) => k !== i) }); }
-
-  function descansoCurto() {
-    const pares = {};
-    const feitos = [];
-    if (ehBruxo) {
-      let algum = false;
-      for (const c of circulos) if (usadosEsp(c) > 0) { pares[`espacos.${c}`] = { max: maxEsp(c), usados: 0 }; algum = true; }
-      if (algum) feitos.push("espaços de pacto recuperados");
+    if (Object.keys(diretos).length) {
+      setF((atual) => ({ ...atual, ...diretos }));
+      sujosRef.current = { ...sujosRef.current, ...diretos };
+      setSalvoEstado("salvando");
+      enviarPatch();
     }
-    const hab = habilidades.map((h) => h.recarga === "curto" ? { ...h, usados: 0 } : h);
-    if (habilidades.some((h) => h.recarga === "curto" && h.usados > 0)) { pares.habilidades = hab; feitos.push("habilidades de descanso curto recarregadas"); }
-    setMsgDescanso(`Descanso curto: ${feitos.length ? feitos.join(", ") : "nada para recuperar"}.`);
-    if (Object.keys(pares).length) gravarVarios(pares);
-  }
-  // Na nossa mesa os descansos só recuperam magias (e usos de habilidades).
-  // PV só voltam por magias de cura e dados de vida, então nenhum descanso mexe neles.
-  function descansoLongo() {
-    const pares = {};
-    let gastos = 0;
-    for (const c of circulos) if (usadosEsp(c) > 0) { pares[`espacos.${c}`] = { max: maxEsp(c), usados: 0 }; gastos += usadosEsp(c); }
-    const usosGastos = habilidades.reduce((t, h) => t + (Number(h.usados) || 0), 0);
-    if (habilidades.length) pares.habilidades = habilidades.map((h) => ({ ...h, usados: 0 }));
-    setMsgDescanso(gastos || usosGastos
-      ? `Descanso longo: ${gastos} espaço(s) de magia${usosGastos ? ` e ${usosGastos} uso(s) de habilidade` : ""} recuperados.`
-      : "Descanso longo: nada para recuperar.");
-    if (Object.keys(pares).length) gravarVarios(pares);
-  }
 
-  function aplicarPv(sinal) {
-    const n = Math.abs(Number(ajustePv) || 0);
-    if (!n) return;
-    let atual = Number(f.pvAtual) || 0;
-    let temp = Number(f.pvTemp) || 0;
-    if (sinal < 0) {
-      // Dano: primeiro sai dos PV temporários.
-      if (f.concentracao) setMsgConc(`Dano ${n}: teste de Constituição CD ${Math.max(10, Math.floor(n / 2))} para manter a concentração.`);
-      const doTemp = Math.min(temp, n);
-      temp -= doTemp;
-      atual = Math.max(0, atual - (n - doTemp));
-    } else {
-      atual = Math.min(Number(f.pvMax) || atual + n, atual + n);
+    if (Object.keys(bloqueados).length) {
+      api("/api/solicitacoes", "POST", { fichaId: id, alteracoes: bloqueados })
+        .then(() => mostrarToast("Solicitação enviada ao mestre. O estado será atualizado após a confirmação."))
+        .catch((e) => mostrarToast(`Não foi possível solicitar: ${e.message}`));
+      return false;
     }
-    let nova = comValor(f, "pvAtual", atual);
-    nova = comValor(nova, "pvTemp", temp);
-    editadas.current++;
-    setF(nova);
-    setStatus("Salvando…");
-    salvarDepois(nova);
-    setAjustePv("");
+    return true;
+  }, [f?._podeEditar, sessao?.mestre, combateAtivo, enviarPatch, id, mostrarToast]);
+
+  const alterar = useCallback((campo, valor) => {
+    salvarVarios({ [campo]: valor });
+  }, [salvarVarios]);
+
+  async function publicarRolagem(payload) {
+    try {
+      await api("/api/rolagens", "POST", { ...payload, autorNome: f?.nome || sessao?.nome });
+    } catch {}
   }
 
-  async function apagar() {
-    if (!confirmando) return setConfirmando(true);
-    await api(`/api/dados/fichas/${id}`, "DELETE");
-    router.push("/fichas");
+  function finalizarD20(titulo, bonus, modoFinal, avisos, danoFormula, tipo, extra, res, consomeInsp = false) {
+    if (consomeInsp) {
+      alterar("inspiracao", false);
+      setUsarInsp(false);
+    }
+    extra?.aoResultado?.(res);
+    setRolagem({
+      titulo,
+      total: res.total,
+      detalhe: res.detalhe,
+      critico: res.critico,
+      desastre: res.desastre,
+      modo: modoFinal,
+      avisos,
+      danoFormula,
+      tipo,
+      iniciativaValor: tipo === "iniciativa" ? res.total : undefined,
+      concentracaoCd: extra?.concentracaoCd,
+    });
+    publicarRolagem({
+      expressao: res.expressao,
+      modo: modoFinal,
+      rotulo: titulo,
+      dados: res.dados,
+      mod: res.mod,
+      total: res.total,
+      detalhe: res.detalhe,
+      critico: res.critico,
+      desastre: res.desastre,
+    });
+    return res;
   }
 
-  // Atalhos para campos de texto/número.
-  const txt = (caminho, props = {}) => (
-    <input className="campo" value={caminho.split(".").reduce((o, k) => o?.[k], f) ?? ""} readOnly={!editavel}
-      onChange={(e) => set(caminho, e.target.value)} {...props} />
-  );
-  const num = (caminho, props = {}) => (
-    <input className="campo" type="number" value={caminho.split(".").reduce((o, k) => o?.[k], f) ?? ""} readOnly={!editavel}
-      onChange={(e) => set(caminho, e.target.value === "" ? "" : Number(e.target.value))} {...props} />
-  );
-  const area = (caminho, rotulo, linhas = 4) => (
-    <label className="rotulo largo">
-      <span>{rotulo}</span>
-      <textarea className="campo" rows={linhas} value={f[caminho] || ""} readOnly={!editavel} onChange={(e) => set(caminho, e.target.value)} />
-    </label>
-  );
+  function rolarD20(titulo, bonus = 0, tipo = "teste", atr = null, danoFormula = null, extra = {}) {
+    const ef = efeitosNaRolagem(f.condicoes || [], f.exaustao || 0, tipo, atr);
+    let temVant = ef.vantagem.length > 0 || modoRolagem === "vantagem" || usarInsp;
+    let temDesv = ef.desvantagem.length > 0 || modoRolagem === "desvantagem";
+    if (temVant && temDesv) { temVant = false; temDesv = false; }
+    const modoFinal = temVant ? "vantagem" : temDesv ? "desvantagem" : "normal";
+    const b = Number(bonus) || 0;
+    const avisos = [...ef.avisos];
+    if (ef.falha.length) avisos.unshift(`Falha automática por: ${ef.falha.join(", ")}`);
+    const consomeInsp = !!(usarInsp && f.inspiracao);
+
+    if (modoDados === "fisico") {
+      setEntradaFisica({
+        id: `${Date.now()}-${Math.random()}`,
+        tipo: "d20",
+        titulo,
+        bonus: b,
+        modo: modoFinal,
+        avisos,
+        danoFormula,
+        tipoRolagem: tipo,
+        extra,
+        consomeInsp,
+      });
+      return null;
+    }
+
+    const expr = `1d20${b > 0 ? `+${b}` : b < 0 ? b : ""}`;
+    const res = rolarExpressao(expr, { modo: modoFinal });
+    if (modoRolagem !== "normal") setModoRolagem("normal");
+    return finalizarD20(titulo, b, modoFinal, avisos, danoFormula, tipo, extra, res, consomeInsp);
+  }
+
+  function finalizarDano(titulo, formula, critico, res) {
+    setRolagem({
+      titulo: critico ? `CRÍTICO — ${titulo}` : `Dano — ${titulo}`,
+      total: res.total,
+      detalhe: res.detalhe,
+      critico,
+      desastre: false,
+      modo: critico ? "critico" : "normal",
+    });
+    publicarRolagem({
+      expressao: res.expressao || formula,
+      modo: "normal",
+      rotulo: critico ? `Dano Crítico (${titulo})` : `Dano (${titulo})`,
+      dados: res.dados || [],
+      mod: res.mod ?? 0,
+      total: res.total,
+      detalhe: res.detalhe,
+      critico,
+      desastre: false,
+    });
+  }
+
+  function rolarDano(titulo, formula, critico = false) {
+    const formulaEfetiva = critico ? dobrarDados(formula) : formula;
+    if (modoDados === "fisico") {
+      setEntradaFisica({
+        id: `${Date.now()}-${Math.random()}`,
+        tipo: "dano",
+        titulo: critico ? `Dano crítico — ${titulo}` : `Dano — ${titulo}`,
+        formula: formulaEfetiva,
+        formulaOriginal: formula,
+        critico,
+      });
+      return;
+    }
+    const res = rolarExpressao(formula, { critico });
+    finalizarDano(titulo, res.expressao, critico, { ...res, detalhe: `${res.expressao}: ${res.detalhe}` });
+  }
+
+  function confirmarEntradaFisica(valores) {
+    const entrada = entradaFisica;
+    if (!entrada) return;
+    setEntradaFisica(null);
+    if (entrada.tipo === "dano") {
+      const res = {
+        expressao: entrada.formula,
+        dados: [],
+        mod: 0,
+        total: Number(valores.total) || 0,
+        detalhe: `${entrada.formula} (dados físicos) = ${Number(valores.total) || 0}`,
+      };
+      finalizarDano(entrada.titulo, entrada.formula, entrada.critico, res);
+      return;
+    }
+
+    const dados = entrada.modo === "normal" ? [valores.primeiro] : [valores.primeiro, valores.segundo];
+    const escolhido = entrada.modo === "vantagem"
+      ? Math.max(...dados)
+      : entrada.modo === "desvantagem" ? Math.min(...dados) : valores.primeiro;
+    const bonus = Number(entrada.bonus) || 0;
+    const res = {
+      expressao: `1d20${bonus > 0 ? `+${bonus}` : bonus < 0 ? bonus : ""}`,
+      modo: entrada.modo,
+      critico: escolhido === 20,
+      desastre: escolhido === 1,
+      dados,
+      escolhido,
+      mod: bonus,
+      total: escolhido + bonus,
+      detalhe: entrada.modo === "normal"
+        ? `[${escolhido}] ${bonus >= 0 ? "+" : ""}${bonus} = ${escolhido + bonus}`
+        : `[${dados.join(", ")}] → ${escolhido} ${bonus >= 0 ? "+" : ""}${bonus} = ${escolhido + bonus}`,
+    };
+    if (modoRolagem !== "normal") setModoRolagem("normal");
+    finalizarD20(
+      entrada.titulo,
+      bonus,
+      entrada.modo,
+      entrada.avisos || [],
+      entrada.danoFormula,
+      entrada.tipoRolagem,
+      entrada.extra || {},
+      res,
+      entrada.consomeInsp,
+    );
+  }
+
+  function rolarIniciativa() {
+    const bonus = modificador(f.atributos?.des) + (Number(f.iniciativaBonus) || 0);
+    rolarD20("Iniciativa", bonus, "iniciativa", "des");
+  }
+
+  async function enviarIniciativa(valor) {
+    try {
+      const bonus = modificador(f.atributos?.des) + (Number(f.iniciativaBonus) || 0);
+      await api("/api/iniciativa", "POST", { fichaId: f.id, iniciativa: valor, bonus });
+      mostrarToast(`Iniciativa ${valor} enviada para o combate!`);
+      setRolagem(null);
+    } catch (e) {
+      mostrarToast(`Erro: ${e.message}`);
+    }
+  }
+
+  function aplicarVida(tipo, n) {
+    const aguardaMestre = !sessao?.mestre && combateAtivo;
+    const pvMax = Math.max(1, Number(f.pvMax) || 1);
+    const pvAntes = Math.max(0, Number(f.pvAtual) || 0);
+    const tempAntes = Math.max(0, Number(f.pvTemp) || 0);
+
+    if (tipo === "dano") {
+      const absorvido = Math.min(tempAntes, n);
+      const pvTemp = tempAntes - absorvido;
+      const pvAtual = Math.max(0, pvAntes - (n - absorvido));
+      salvarVarios({ pvAtual, pvTemp });
+      if (aguardaMestre) return;
+      mostrarToast(`−${n} PV (${pvAtual}/${pvMax}${pvTemp > 0 ? ` +${pvTemp}` : ""})`);
+      if (f.concentracao) {
+        setAlertaConc({ magia: f.concentracao, dano: n, cd: Math.max(10, Math.floor(n / 2)) });
+      }
+      if (pvAntes > 0 && pvAtual === 0) {
+        api("/api/anuncio", "POST", {
+          tipo: "queda",
+          titulo: `${f.nome} caiu!`,
+          mensagem: "0 pontos de vida — testes contra a morte começaram.",
+        }).catch(() => {});
+      }
+    } else if (tipo === "cura") {
+      const pvAtual = Math.min(pvMax, pvAntes + n);
+      const mud = { pvAtual };
+      if (pvAntes === 0 && pvAtual > 0) mud.mortes = { sucessos: 0, falhas: 0 };
+      salvarVarios(mud);
+      if (aguardaMestre) return;
+      mostrarToast(`+${n} PV (${pvAtual}/${pvMax})${pvAntes === 0 && pvAtual > 0 ? " · mortes zeradas" : ""}`);
+    } else if (tipo === "temp") {
+      const pvTemp = Math.max(tempAntes, n);
+      alterar("pvTemp", pvTemp);
+      if (aguardaMestre) return;
+      mostrarToast(`PV temporários: ${pvTemp}`);
+    }
+  }
+
+  function testarConcentracao(cd) {
+    const modCon = modificador(f.atributos?.con) + (f.resistencias?.con ? (2 + Math.floor((Math.max(1, Number(f.nivel) || 1) - 1) / 4)) : 0);
+    const aoResultado = (res) => {
+      if (res.total >= cd) {
+        mostrarToast(`Manteve concentração! (${res.total} vs CD ${cd})`);
+        setAlertaConc(null);
+      }
+    };
+    rolarD20(`Concentração (${f.concentracao})`, modCon, "resistencia", "con", null, { concentracaoCd: cd, aoResultado });
+  }
+
+  function rolarMorte() {
+    const aoResultado = (res) => {
+      const nat = res.escolhido ?? res.dados?.[0] ?? 10;
+      const m = { ...(f.mortes || { sucessos: 0, falhas: 0 }) };
+      if (nat === 20) {
+        salvarVarios({ pvAtual: 1, mortes: { sucessos: 0, falhas: 0 } });
+        mostrarToast("20 natural! Você acordou com 1 PV!");
+      } else if (nat === 1) {
+        m.falhas = Math.min(3, (Number(m.falhas) || 0) + 2);
+        alterar("mortes", m);
+        mostrarToast("1 natural! +2 falhas contra a morte.");
+      } else if (nat >= 10) {
+        m.sucessos = Math.min(3, (Number(m.sucessos) || 0) + 1);
+        alterar("mortes", m);
+        mostrarToast(`Sucesso (${m.sucessos}/3).`);
+      } else {
+        m.falhas = Math.min(3, (Number(m.falhas) || 0) + 1);
+        alterar("mortes", m);
+        mostrarToast(`Falha (${m.falhas}/3).`);
+      }
+    };
+    rolarD20("Teste contra a Morte", 0, "resistencia", null, null, { aoResultado });
+  }
+
+  async function apagarFicha() {
+    try {
+      await api(`/api/dados/fichas/${id}`, "DELETE");
+      router.replace("/fichas");
+    } catch (e) {
+      setErro(e.message);
+    }
+  }
+
+  if (!sessao || (!f && !erro)) {
+    return (
+      <main className="ficha-app">
+        <div className="ficha-loading"><div className="skeleton" style={{ height: 110 }} /><div className="skeleton" style={{ height: 220 }} /></div>
+      </main>
+    );
+  }
+  if (erro && !f) {
+    return <main className="centro"><p className="erro">{erro}</p></main>;
+  }
+
+  const podeEditar = !!f._podeEditar;
+  const emZero = f.pvAtual !== "" && f.pvAtual != null && Number(f.pvAtual) <= 0;
+  const qtdMagias = new Set([...(f.magiasConhecidas || []), ...(f.magiasPreparadas || [])]).size;
 
   return (
-    <main className="painel ficha">
-      <Topo icone="📜" titulo={f.nome || "Ficha"} sessao={sessao} voltar="/fichas">
-        <span className="suave-min">{editavel ? status : "somente leitura"}</span>
-      </Topo>
+    <div className="ficha-app">
+      <CabecalhoCombate
+        f={f}
+        podeEditar={podeEditar}
+        salvoEstado={salvoEstado}
+        aoAbrirVida={() => (podeEditar ? setSheetVida(true) : setAba("combate"))}
+        aoRolarIniciativa={rolarIniciativa}
+        aoAbrirCondicoes={() => setAba("combate")}
+        aoAbrirMenu={() => setMenuAberto(true)}
+        aoLimparConc={() => alterar("concentracao", "")}
+        modoDados={modoDados}
+        aoAlternarModoDados={() => setModoDados((m) => m === "fisico" ? "digital" : "fisico")}
+      />
 
-      {/* Identidade */}
-      <section className="secao grade-campos">
-        {(f.imagem || editavel) && (
-          <div className="retrato">
-            <ImagemCampo valor={f.imagem} mudar={(v) => set("imagem", v)} rotulo="Retrato (opcional)" editavel={editavel} redonda />
-          </div>
-        )}
-        <label className="rotulo largo"><span>Nome do personagem</span>{txt("nome")}</label>
-        <label className="rotulo"><span>Classe</span>
-          <input className="campo" list="classes" value={f.classe || ""} readOnly={!editavel} onChange={(e) => set("classe", e.target.value)} />
-          <datalist id="classes">{CLASSES.map((c) => <option key={c} value={c} />)}</datalist>
-        </label>
-        <label className="rotulo"><span>Nível</span>{num("nivel", { min: 1, max: 20 })}</label>
-        <label className="rotulo"><span>Raça</span>{txt("raca")}</label>
-        <label className="rotulo"><span>Antecedente</span>{txt("antecedente")}</label>
-        <label className="rotulo"><span>Alinhamento</span>{txt("alinhamento")}</label>
-        <label className="rotulo"><span>XP</span>{num("xp", { min: 0 })}</label>
-        {sessao.mestre && (
-          <label className="rotulo"><span>Jogador</span>
-            <select className="campo" value={f.dono || ""} onChange={(e) => set("dono", e.target.value)}>
-              <option value="">— mestre —</option>
-              {jogadores.map((j) => <option key={j.id} value={j.id}>{j.nome}</option>)}
-            </select>
-          </label>
-        )}
-      </section>
-
-      {/* Combate */}
-      <section className="secao">
-        <div className="numeros">
-          <div className="numero"><span>CA</span>{num("ca")}</div>
-          <button className="numero clicavel" onClick={() => rolarD20("Iniciativa", mod("des"))}>
-            <span>Iniciativa</span><b>{comSinal(mod("des"))}</b>
-          </button>
-          <div className="numero"><span>Deslocamento</span>{txt("deslocamento")}</div>
-          <div className="numero"><span>Proficiência</span><b>{comSinal(prof)}</b></div>
-          <div className="numero"><span>Percepção passiva</span><b>{percepcaoPassiva}</b></div>
-          <label className="numero"><span>Inspiração</span>
-            <input type="checkbox" checked={!!f.inspiracao} disabled={!editavel} onChange={(e) => set("inspiracao", e.target.checked)} />
-          </label>
-        </div>
-
-        <div className="pv">
-          <div className="numero"><span>PV atuais</span>{num("pvAtual")}</div>
-          <div className="numero"><span>PV máximo</span>{num("pvMax", { min: 1 })}</div>
-          <div className="numero"><span>PV temporários</span>{num("pvTemp", { min: 0 })}</div>
-          {editavel && (
-            <div className="ajuste">
-              <input className="campo" type="number" min="0" placeholder="qtd" value={ajustePv} onChange={(e) => setAjustePv(e.target.value)} />
-              <button className="botao perigo" onClick={() => aplicarPv(-1)}>Dano</button>
-              <button className="botao" onClick={() => aplicarPv(1)}>Cura</button>
-            </div>
-          )}
-        </div>
-
-
-        <div className="dv">
-          <div className="dv-titulo">
-            <strong>Dados de Vida</strong>
-            <span className="dv-conta" aria-live="polite"><b>{dvAtuais}</b> / {dvTotal} <i>d{dvTipo}</i></span>
-          </div>
-          <div className="dv-dados" aria-hidden="true">
-            {Array.from({ length: Math.min(dvTotal, 20) }, (_, i) => (
-              <span key={i} className={i < dvAtuais ? "dv-cheio" : "dv-gasto"} />
-            ))}
-          </div>
-          {editavel && (
-            <>
-              <div className="dv-botoes">
-                <button className="botao" onClick={() => mudarDv(-1)} disabled={dvAtuais <= 0} aria-label="Gastar um dado de vida">−</button>
-                <button className="botao" onClick={() => mudarDv(1)} disabled={dvAtuais >= dvTotal} aria-label="Recuperar um dado de vida">+</button>
-                <button className="botao" onClick={gastarDvERolar} disabled={dvAtuais <= 0}>🎲 Gastar e curar</button>
-              </div>
-              <div className="dv-config">
-                <label>Total <input className="campo" type="number" min="0" value={dvTotal} onChange={(e) => mudarTotalDv(e.target.value)} /></label>
-                <label>Tipo
-                  <select className="campo" value={dvTipo} onChange={(e) => mudarTipoDv(e.target.value)}>
-                    {[6, 8, 10, 12].map((t) => <option key={t} value={t}>d{t}</option>)}
-                  </select>
-                </label>
-              </div>
-            </>
-          )}
-          {msgDv && <p className="dv-msg">{msgDv}</p>}
-        </div>
-
-        {Number(f.pvAtual) <= 0 && (
-          <div className="mortes">
-            <strong>Testes contra a morte</strong>
-            {["sucessos", "falhas"].map((tipo) => (
-              <span key={tipo}>
-                {tipo === "sucessos" ? "Sucessos" : "Falhas"}:{" "}
-                {[1, 2, 3].map((n) => (
-                  <input key={n} type="checkbox" disabled={!editavel} checked={(f.mortes?.[tipo] || 0) >= n}
-                    onChange={() => set(`mortes.${tipo}`, (f.mortes?.[tipo] || 0) >= n ? n - 1 : n)} />
-                ))}
-              </span>
-            ))}
-            <button className="botao sec" onClick={() => rolarD20("Teste contra a morte", 0, "resistencia")}>Rolar d20</button>
-          </div>
-        )}
-      </section>
-
-      {/* Condições */}
-      {/* Descansos, espaços de magia e recursos */}
-      <section className="secao recursos">
-        <div className="recursos-topo">
-          <h2>Descansos e recursos</h2>
-          {editavel && (
-            <div className="linha">
-              <button className="botao sec" onClick={descansoCurto}>☕ Descanso curto</button>
-              <button className="botao" onClick={descansoLongo}>🌙 Descanso longo</button>
-            </div>
-          )}
-        </div>
-        {msgDescanso && <p className="dv-msg" role="status">{msgDescanso}</p>}
-
-        <h3 className="rec-sub">Espaços de magia {ehBruxo && <small className="suave-min">(Magia de Pacto: voltam no descanso curto)</small>}</h3>
-        {!temEspacos && <p className="suave-min">Nenhum espaço configurado.{editavel && tabelaClasse ? " Use \"Preencher pela classe\" abaixo." : ""}</p>}
-        <div className="espacos">
-          {circulos.filter((c) => maxEsp(c) > 0).map((c) => (
-            <div key={c} className="espaco-linha">
-              <span className="espaco-nome">{c}º círculo</span>
-              <span className="espaco-pips">
-                {Array.from({ length: maxEsp(c) }, (_, i) => {
-                  const cheio = i < maxEsp(c) - usadosEsp(c);
-                  return (
-                    <button key={i} type="button" disabled={!editavel} className={`pip ${cheio ? "cheio" : "gasto"}`}
-                      aria-label={`${c}º círculo, espaço ${i + 1}: ${cheio ? "disponível, tocar para gastar" : "gasto, tocar para devolver"}`}
-                      onClick={() => usarEspaco(c, i)} />
-                  );
-                })}
-              </span>
-              <span className="suave-min">{maxEsp(c) - usadosEsp(c)}/{maxEsp(c)}</span>
-            </div>
-          ))}
-        </div>
-        {editavel && (
-          <details className="ajustes">
-            <summary>Configurar espaços</summary>
-            <div className="espacos-config">
-              {circulos.map((c) => (
-                <label key={c} className="rotulo"><span>{c}º</span>
-                  <input className="campo" type="number" min="0" max="9" value={maxEsp(c)} onChange={(e) => editarMaxEspaco(c, e.target.value)} />
-                </label>
-              ))}
-            </div>
-            <button className="botao sec" onClick={preencherEspacos}>Preencher pela classe e nível</button>
-          </details>
-        )}
-
-        <h3 className="rec-sub">Concentração</h3>
-        <div className="conc">
-          <input className="campo" placeholder="Magia mantida (vazio = nenhuma)" value={f.concentracao || ""} readOnly={!editavel}
-            onChange={(e) => { set("concentracao", e.target.value); setMsgConc(""); }} />
-          {editavel && f.concentracao && <button className="botao perigo" onClick={() => { set("concentracao", ""); setMsgConc(""); }}>Perder</button>}
-        </div>
-        {f.concentracao && <p className="suave-min">Concentrando em <b>{f.concentracao}</b>. Ao sofrer dano: teste de Constituição CD 10 ou metade do dano (o que for maior).</p>}
-        {msgConc && <p className="dv-msg" role="status">{msgConc}</p>}
-
-        <h3 className="rec-sub">Habilidades com usos</h3>
-        {!habilidades.length && <p className="suave-min">Ex.: Fúria, Surto de Ação, Recuperação Arcana, Canalizar Divindade.</p>}
-        <ul className="habilidades">
-          {habilidades.map((h, i) => (
-            <li key={h.id || i}>
-              <b>{h.nome}</b>
-              <span className="suave-min">volta no descanso {h.recarga === "curto" ? "curto" : "longo"}</span>
-              <span className="espaco-pips">
-                {Array.from({ length: Number(h.max) || 0 }, (_, k) => {
-                  const cheio = k < (Number(h.max) || 0) - (Number(h.usados) || 0);
-                  return <button key={k} type="button" disabled={!editavel} className={`pip ${cheio ? "cheio" : "gasto"}`}
-                    aria-label={`${h.nome}, uso ${k + 1}: ${cheio ? "disponível" : "gasto"}`} onClick={() => usarHabilidade(i, cheio ? 1 : -1)} />;
-                })}
-              </span>
-              {editavel && <button className="botao sec mini" onClick={() => removerHabilidade(i)} aria-label={`Remover ${h.nome}`}>✕</button>}
-            </li>
-          ))}
-        </ul>
-        {editavel && (
-          <div className="hab-nova">
-            <input className="campo" placeholder="Nome da habilidade" value={novaHab.nome} onChange={(e) => setNovaHab({ ...novaHab, nome: e.target.value })} />
-            <input className="campo" type="number" min="1" max="20" title="Usos" value={novaHab.max} onChange={(e) => setNovaHab({ ...novaHab, max: e.target.value })} />
-            <select className="campo" value={novaHab.recarga} onChange={(e) => setNovaHab({ ...novaHab, recarga: e.target.value })}>
-              <option value="longo">Descanso longo</option><option value="curto">Descanso curto</option>
-            </select>
-            <button className="botao" onClick={adicionarHabilidade}>Adicionar</button>
-          </div>
-        )}
-      </section>
-
-      <section className={`secao condicoes ${condicoesAtivas.length || nivelExaustao ? "com-condicao" : ""}`}>
-        <h2>Condições</h2>
-        {sessao.mestre ? (
-          <>
-            <p className="suave-min">Clique para ligar ou desligar. Só o mestre altera as condições.</p>
-            <div className="chips">
-              {CONDICOES.map((c) => (
-                <button key={c.id} className={`chip ${(f.condicoes || []).includes(c.id) ? "ativo" : ""}`} onClick={() => alternarCondicao(c.id)} title={c.efeitos.join(" ")}>
-                  {c.icone} {c.nome}
-                </button>
-              ))}
-            </div>
-            <label className="rotulo exaustao">
-              <span>Exaustão</span>
-              <select className="campo" value={nivelExaustao} onChange={(e) => set("exaustao", Number(e.target.value))}>
-                {EXAUSTAO.map((t, n) => <option key={n} value={n}>{n === 0 ? t : `Nível ${n} — ${t}`}</option>)}
-              </select>
-            </label>
-          </>
-        ) : (
-          !condicoesAtivas.length && !nivelExaustao && <p className="suave-min">Nenhuma condição no momento.</p>
-        )}
-
-        {(condicoesAtivas.length > 0 || nivelExaustao > 0) && (
-          <div className="condicoes-ativas">
-            {condicoesAtivas.map((c) => (
-              <div key={c.id} className="condicao">
-                <strong>{c.icone} {c.nome}</strong>
-                <ul>{c.efeitos.map((e) => <li key={e}>{e}</li>)}</ul>
-              </div>
-            ))}
-            {nivelExaustao > 0 && (
-              <div className="condicao">
-                <strong>😩 Exaustão — nível {nivelExaustao}</strong>
-                <ul>{EXAUSTAO.slice(1, nivelExaustao + 1).map((e, i) => <li key={e}>Nível {i + 1}: {e}</li>)}</ul>
-              </div>
-            )}
-          </div>
-        )}
-      </section>
-
-      {/* Atributos, resistências e perícias */}
-      <section className="secao colunas">
-        <div>
-          <h2>Atributos</h2>
-          <div className="atributos">
-            {ATRIBUTOS.map((a) => (
-              <div key={a.id} className="atributo">
-                <span>{a.nome}</span>
-                <button className="mod" onClick={() => rolarD20(a.nome, mod(a.id))} title="Rolar teste">{comSinal(mod(a.id))}</button>
-                {num(`atributos.${a.id}`, { min: 1, max: 30 })}
-              </div>
-            ))}
-          </div>
-
-          <h2>Testes de resistência</h2>
-          <ul className="checklist">
-            {ATRIBUTOS.map((a) => (
-              <li key={a.id}>
-                <input type="checkbox" disabled={!editavel} checked={!!f.resistencias?.[a.id]} onChange={(e) => set(`resistencias.${a.id}`, e.target.checked)} />
-                <button className="link" onClick={() => rolarD20(`Resistência de ${a.nome}`, bonusResist(a.id), "resistencia", a.id)}>
-                  <b>{comSinal(bonusResist(a.id))}</b> {a.nome}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2>Perícias</h2>
-          <p className="suave-min">Clique no quadrado: vazio → proficiente (●) → especialista (★)</p>
-          <ul className="checklist">
-            {PERICIAS.map((p) => {
-              const nivel = Number(f.pericias?.[p.id]) || 0;
-              return (
-                <li key={p.id}>
-                  <button className="prof" disabled={!editavel} onClick={() => set(`pericias.${p.id}`, (nivel + 1) % 3)}>
-                    {["○", "●", "★"][nivel]}
-                  </button>
-                  <button className="link" onClick={() => rolarD20(p.nome, bonusPericia(p))}>
-                    <b>{comSinal(bonusPericia(p))}</b> {p.nome} <small className="suave-min">({p.atr.toUpperCase()})</small>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      {/* Ataques */}
-      <section className="secao">
-        <h2>Ataques</h2>
-        <table className="tabela">
-          <thead><tr><th>Nome</th><th>Bônus</th><th>Dano / tipo</th><th /></tr></thead>
-          <tbody>
-            {(f.ataques || []).map((a, i) => (
-              <tr key={i}>
-                <td>{txt(`ataques.${i}.nome`)}</td>
-                <td>{num(`ataques.${i}.bonus`)}</td>
-                <td>{txt(`ataques.${i}.dano`, { placeholder: "1d8+3 cortante" })}</td>
-                <td className="acoes">
-                  <button className="botao sec" onClick={() => rolarD20(a.nome || "Ataque", Number(a.bonus) || 0, "ataque")}>🎲</button>
-                  {editavel && <button className="botao sec" onClick={() => set("ataques", f.ataques.filter((_, j) => j !== i))}>✕</button>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {editavel && <button className="botao sec" onClick={() => set("ataques", [...(f.ataques || []), { nome: "", bonus: 0, dano: "" }])}>+ Ataque</button>}
-      </section>
-
-      {/* Inventário e magias */}
-      <section className="secao grade-campos">
-        <div className="moedas largo">
-          {MOEDAS.map((m) => <label key={m.id} className="rotulo"><span>{m.nome}</span>{num(`moedas.${m.id}`, { min: 0 })}</label>)}
-        </div>
-        {area("equipamento", "Equipamento", 5)}
-        <MagiasDaFicha ficha={f} />
-        {area("magias", "Anotações de magia (espaços, CD, bônus de ataque…)", 4)}
-        {area("caracteristicas", "Características e talentos", 5)}
-        {area("idiomas", "Idiomas e outras proficiências", 3)}
-      </section>
-
-      {/* Personalidade */}
-      <section className="secao grade-campos">
-        {area("personalidade", "Traços de personalidade", 3)}
-        {area("ideais", "Ideais", 2)}
-        {area("vinculos", "Vínculos", 2)}
-        {area("defeitos", "Defeitos", 2)}
-        {area("historia", "História", 6)}
-      </section>
-
-      {editavel && (
-        <div className="linha">
-          <button className="botao perigo" onClick={apagar}>{confirmando ? "Tem certeza? Clique de novo" : "Apagar ficha"}</button>
-        </div>
+      {sessao.mestre && (
+        <OverlayStatus
+          f={f}
+          podeEditar={podeEditar}
+          ehMestre
+          aoRolarMorte={rolarMorte}
+          aoAlterarMortes={(m) => alterar("mortes", m)}
+        />
       )}
 
-      {rolagem && (
-        <div className="rolagem" onClick={() => setRolagem(null)} role="status">
-          {!rolagem.falhaAuto && <Dado key={rolagem.chave} tamanho={58} valor={rolagem.d} className="dado-rolagem" titulo={`d20: ${rolagem.d}`} />}
-          <span className="suave">{rolagem.nome}</span>
-          {rolagem.falhaAuto ? (
-            <>
-              <b className="falha">Falha</b>
-              <small>Falha automática ({rolagem.motivos.join(", ")})</small>
-            </>
-          ) : (
-            <>
-              <b className={rolagem.d === 20 ? "critico" : rolagem.d === 1 ? "falha" : ""}>{rolagem.total}</b>
-              <small>
-                {rolagem.dados.length > 1 ? `d20 = ${rolagem.dados.join(" e ")} → ${rolagem.d}` : `d20 = ${rolagem.d}`} {comSinal(rolagem.bonus)}
-              </small>
-              {rolagem.modo !== "normal" && (
-                <small className={`modo ${rolagem.modo}`}>com {rolagem.modo} ({rolagem.motivos.join(", ")})</small>
-              )}
-            </>
-          )}
-          {rolagem.avisos?.map((a) => <small key={a} className="aviso-rolagem">⚠ {a}</small>)}
+      <main className="ficha-corpo">
+        {toast && <div className="ficha-toast" role="status">{toast}</div>}
+        {erro && <p className="erro" style={{ marginBottom: ".6rem" }}>{erro}</p>}
+
+        {aba === "combate" && (
+          <AbaCombate
+            f={f}
+            podeEditar={podeEditar}
+            ehMestre={sessao.mestre}
+            modoRolagem={modoRolagem}
+            aoMudarModo={setModoRolagem}
+            usarInsp={usarInsp}
+            aoAlternarUsarInsp={() => setUsarInsp((v) => !v)}
+            alertaConc={alertaConc}
+            aoTestarConc={testarConcentracao}
+            aoFecharConc={() => setAlertaConc(null)}
+            aoRolarD20={rolarD20}
+            aoRolarDano={rolarDano}
+            aoRolarMorte={rolarMorte}
+            aoAlterar={alterar}
+            aoSalvarVarios={salvarVarios}
+            combateAtivo={combateAtivo}
+          />
+        )}
+
+        {aba === "atributos" && (
+          <AbaAtributos
+            f={f}
+            podeEditar={podeEditar}
+            modoRolagem={modoRolagem}
+            aoMudarModo={setModoRolagem}
+            usarInsp={usarInsp}
+            aoAlternarUsarInsp={() => setUsarInsp((v) => !v)}
+            aoAlternarInspiracao={() => alterar("inspiracao", !f.inspiracao)}
+            aoRolarD20={rolarD20}
+            aoAlterar={alterar}
+          />
+        )}
+
+        {aba === "magias" && (
+          <AbaMagias
+            f={f}
+            podeEditar={podeEditar}
+            aoAlterar={alterar}
+            aoSalvarVarios={salvarVarios}
+            aoRolarD20={rolarD20}
+            aoAviso={mostrarToast}
+          />
+        )}
+
+        {aba === "mochila" && (
+          <AbaMochila
+            f={f}
+            podeEditar={podeEditar}
+            aoAlterar={alterar}
+            aoSalvarVarios={salvarVarios}
+            aoAviso={mostrarToast}
+          />
+        )}
+
+        {aba === "perfil" && (
+          <AbaPerfil
+            f={f}
+            podeEditar={podeEditar}
+            ehMestre={sessao.mestre}
+            jogadores={jogadores}
+            aoAlterar={alterar}
+            aoApagar={apagarFicha}
+          />
+        )}
+      </main>
+
+      <AbasFicha aba={aba} aoMudar={setAba} alertaMorte={emZero} qtdMagias={qtdMagias} />
+
+      <SheetVida aberto={sheetVida} f={f} aoFechar={() => setSheetVida(false)} aoAplicar={aplicarVida} />
+      <SheetDadoFisico entrada={entradaFisica} aoFechar={() => setEntradaFisica(null)} aoConfirmar={confirmarEntradaFisica} />
+
+      <SheetRolagem
+        rolagem={rolagem}
+        aoFechar={() => setRolagem(null)}
+        aoRolarDano={rolarDano}
+        aoEnviarIniciativa={enviarIniciativa}
+        aoPerderConc={() => { alterar("concentracao", ""); setAlertaConc(null); setRolagem(null); }}
+      />
+
+      <Modal aberto={menuAberto} titulo="Opções da Ficha" aoFechar={() => setMenuAberto(false)}>
+        <p className="suave-min" style={{ marginBottom: ".6rem" }}>Tema visual</p>
+        <div className="chips">
+          {TEMAS.map((t) => (
+            <button key={t.id} type="button" className="chip" onClick={() => { aplicarTema(t.id); setMenuAberto(false); }}>
+              {t.nome}
+            </button>
+          ))}
         </div>
-      )}
-    </main>
+        <div className="linha esquerda" style={{ marginTop: "1rem" }}>
+          <button type="button" className="botao sec" onClick={() => { setMenuAberto(false); router.push("/fichas"); }}>← Todas as fichas</button>
+          <button type="button" className="botao sec" onClick={() => { setMenuAberto(false); router.push("/"); }}>Início</button>
+        </div>
+      </Modal>
+    </div>
   );
 }

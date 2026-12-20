@@ -1,20 +1,20 @@
 // /api/eventos — conexão que fica aberta (Server-Sent Events).
 // O servidor manda uma mensagem sempre que algo muda; o navegador então recarrega só o que precisa.
-// As mensagens não carregam dados secretos: dizem só "a coleção X mudou" ou "Y foi revelado".
+// Eventos marcados com soMestre: true nunca são entregues a jogadores.
 import { assinar, eventosDepois, seqAtual, sessaoAtual, erro } from "../../../lib/servidor";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function GET(req) {
-  if (!sessaoAtual()) return erro("Escolha quem você é primeiro", 401);
+  const s = sessaoAtual();
+  if (!s) return erro("Escolha quem você é primeiro", 401);
 
   // Consulta rápida (sem conexão contínua): /api/eventos?depois=N devolve o que mudou desde o evento N.
-  // Sem número, só informa o número atual. Usada quando a conexão contínua não chega (ex.: túnel rápido do Cloudflare).
   const consulta = new URL(req.url).searchParams.get("depois");
   if (consulta !== null) {
     const n = consulta === "" ? null : Number(consulta);
-    const resposta = n === null || Number.isNaN(n) ? { seq: seqAtual(), eventos: [] } : eventosDepois(n);
+    const resposta = n === null || Number.isNaN(n) ? { seq: seqAtual(), eventos: [] } : eventosDepois(n, s.mestre);
     return Response.json(resposta, { headers: { "Cache-Control": "no-store" } });
   }
 
@@ -28,8 +28,10 @@ export async function GET(req) {
       };
       enviar("retry: 3000\n\n");
       enviar(`data: ${JSON.stringify({ tipo: "vivo", seq: seqAtual() })}\n\n`);
-      const sair = assinar((ev) => enviar(`data: ${JSON.stringify(ev)}\n\n`));
-      // Sinal de vida a cada 8 s: o navegador percebe se a conexão contínua está chegando de verdade.
+      const sair = assinar((ev) => {
+        if (ev.soMestre && !s.mestre) return;
+        enviar(`data: ${JSON.stringify(ev)}\n\n`);
+      });
       const ping = setInterval(() => enviar(`data: ${JSON.stringify({ tipo: "vivo", seq: seqAtual() })}\n\n`), 8000);
       encerrar = () => { sair(); clearInterval(ping); };
       req.signal.addEventListener("abort", () => {

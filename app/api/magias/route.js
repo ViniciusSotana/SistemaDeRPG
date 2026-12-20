@@ -1,14 +1,19 @@
-// /api/magias — lista de magias do SRD 5.1 (truques ao 5º círculo) + magias personalizadas do mestre.
-// Texto das magias: System Reference Document 5.1, da Wizards of the Coast, licenciado em CC-BY-4.0.
+// /api/magias — lista de magias do SRD 5.1 (truques ao 9º círculo) + magias de subclasse + personalizadas.
 import fs from "fs";
 import path from "path";
 import { sessaoAtual, lerDados, erro } from "../../../lib/servidor";
+import { MAGIAS_EXTRAS_SUBCLASSE } from "../../../lib/subclasses";
 
 export const dynamic = "force-dynamic";
 
-let srd = null; // lido uma vez e guardado na memória
+let srd = null;
 function lerSrd() {
-  if (!srd) srd = JSON.parse(fs.readFileSync(path.join(process.cwd(), "lib", "magias-srd.json"), "utf8"));
+  if (!srd) {
+    const base = JSON.parse(fs.readFileSync(path.join(process.cwd(), "lib", "magias-srd.json"), "utf8"));
+    const ids = new Set(base.map((m) => m.id));
+    const extrasSub = MAGIAS_EXTRAS_SUBCLASSE.filter((m) => !ids.has(m.id));
+    srd = [...base, ...extrasSub].sort((a, b) => a.nivel - b.nivel || a.nome.localeCompare(b.nome, "pt-BR"));
+  }
   return srd;
 }
 

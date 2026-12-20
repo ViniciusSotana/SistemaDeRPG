@@ -1,0 +1,65 @@
+/* =====================================================================
+   BASE — Reset, tipografia, utilitários e fundo otimizado para mobile
+   ===================================================================== */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 18px;
+  line-height: 1.5;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Fundo atmosférico fixo GPU-friendly (substitui background-attachment: fixed que trava no iOS) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-image: var(--cena); transform: translateZ(0);
+}
+/* Textura sutil sem mix-blend-mode (evita repaints pesados no mobile) */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--ruido); opacity: var(--ruido-opacidade);
+}
+/* Névoa animada leve no tema Névoa (apenas transform) */
+[data-tema="nevoa"] .conteudo::before {
+  content: ""; position: fixed; inset: -20% -50%; z-index: -1; pointer-events: none; opacity: .28;
+  background:
+    radial-gradient(ellipse 30% 12% at 20% 70%, rgba(200, 215, 222, .35), transparent 70%),
+    radial-gradient(ellipse 35% 10% at 70% 80%, rgba(200, 215, 222, .3), transparent 70%),
+    radial-gradient(ellipse 25% 9% at 45% 60%, rgba(200, 215, 222, .25), transparent 70%);
+  animation: nevoa 60s linear infinite alternate;
+  will-change: transform;
+}
+@keyframes nevoa { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+
+.conteudo { position: relative; }
+a { color: inherit; }
+h1, h2, h3 {
+  font-family: var(--fonte-titulo); color: var(--ouro); font-weight: 700;
+  letter-spacing: .01em; line-height: 1.1; margin: .2em 0 .5em;
+}
+h1 { font-size: clamp(2rem, 7vw, 3.1rem); text-shadow: 0 2px 12px var(--brilho); }
+h2 { font-size: clamp(1.35rem, 4.5vw, 1.75rem); }
+h3 { font-size: 1.2rem; }
+p { max-width: 75ch; }
+
+.suave { color: var(--suave); font-style: italic; font-size: .95rem; margin: 0; }
+.suave-min { color: var(--suave); font-size: .8rem; }
+.vazio { color: var(--suave); text-align: center; padding: 2rem 0; font-style: italic; }
+.erro { color: var(--perigo); margin: .6rem 0 0; font-size: .95rem; }
+.espaco { flex: 1; }
+.icone-svg { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+
+:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; box-shadow: 0 0 0 4px var(--brilho); }
+
+@media (max-width: 900px) {
+  body { font-size: 17px; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  body::after { display: none; } /* menos custo de GPU em telas pequenas */
+  .campo, input, select, textarea { font-size: 16px !important; }
+}

@@ -1,0 +1,58 @@
+/* =====================================================================
+   EFEITOS — Brilho medieval próprio, cantoneiras, pulso rúnico e crítico
+   ===================================================================== */
+.secao, .caixa, .secao-topo {
+  --canto: color-mix(in srgb, var(--ouro) 72%, transparent);
+  background-image:
+    linear-gradient(var(--canto), var(--canto)), linear-gradient(var(--canto), var(--canto)),
+    linear-gradient(var(--canto), var(--canto)), linear-gradient(var(--canto), var(--canto)),
+    linear-gradient(var(--canto), var(--canto)), linear-gradient(var(--canto), var(--canto)),
+    linear-gradient(var(--canto), var(--canto)), linear-gradient(var(--canto), var(--canto)),
+    linear-gradient(180deg, var(--painel-2), var(--painel));
+  background-repeat: no-repeat;
+  background-size: 18px 1px, 1px 18px, 18px 1px, 1px 18px, 18px 1px, 1px 18px, 18px 1px, 1px 18px, 100% 100%;
+  background-position: 5px 5px, 5px 5px, calc(100% - 5px) 5px, calc(100% - 5px) 5px,
+    5px calc(100% - 5px), 5px calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), 0 0;
+}
+
+/* Pulso rúnico leve (só opacity em ::before) */
+@keyframes pulso-runico {
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
+}
+@keyframes tremor-falha {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@keyframes aviso-entra {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes subir {
+  from { transform: translateY(30px); opacity: .65; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes rolar-dado {
+  0% { transform: rotate(0) scale(1); }
+  40% { transform: rotate(250deg) scale(.82); }
+  100% { transform: rotate(720deg) scale(1); }
+}
+@keyframes onda-som {
+  0%, 100% { transform: scaleY(.35); }
+  50% { transform: scaleY(1); }
+}
+
+.brilho-critico {
+  border-color: var(--critico) !important;
+  box-shadow: 0 0 18px var(--brilho-intenso), inset 0 1px 0 rgba(255, 245, 215, .25);
+}
+.brilho-falha {
+  border-color: var(--perigo) !important;
+  box-shadow: 0 0 14px var(--perigo-fundo);
+  animation: tremor-falha .3s ease-in-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
