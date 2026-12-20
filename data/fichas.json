@@ -1,58 +1,155 @@
 [
   {
-    "nome": "Benigno ",
-    "classe": "Monge",
+    "nome": "storm",
+    "classe": "clerigo",
     "nivel": 5,
-    "raca": "Tiefling ",
-    "antecedente": "Marinheiro ",
-    "alinhamento": "Neutro ",
+    "raca": "aasimar",
+    "antecedente": "acolito",
+    "alinhamento": "neutro bom",
     "xp": 0,
     "atributos": {
-      "for": 10,
-      "des": 20,
-      "con": 14,
+      "for": 8,
+      "des": 14,
+      "con": 16,
       "int": 8,
-      "sab": 18,
-      "car": 8
+      "sab": 16,
+      "car": 14
     },
     "resistencias": {
+      "int": false,
       "des": true,
-      "for": true
+      "sab": true
     },
     "pericias": {
-      "acrobacia": 1,
-      "intuicao": 1,
+      "furtividade": 0,
+      "historia": 1,
+      "religiao": 1,
+      "persuasao": 0,
+      "natureza": 0,
       "percepcao": 1,
-      "atletismo": 1,
-      "atuacao": 1
+      "medicina": 1,
+      "intuicao": 1
     },
-    "ca": 19,
-    "deslocamento": "12 m",
-    "pvMax": 33,
-    "pvAtual": 33,
+    "ca": 18,
+    "deslocamento": "9 m",
+    "pvMax": 39,
+    "pvAtual": 39,
     "pvTemp": 0,
-    "dadosVida": "5d8",
+    "dadosVida": "1d8",
+    "dvTipo": 8,
+    "dvTotal": 1,
+    "dvAtuais": 1,
     "inspiracao": true,
-    "magiasConhecidas": [
-      "burning-hands",
-      "thaumaturgy",
-      "darkness"
+    "espacos": {
+      "1": {
+        "max": 4,
+        "usados": 0
+      },
+      "2": {
+        "max": 3,
+        "usados": 0
+      },
+      "3": {
+        "max": 2,
+        "usados": 0
+      }
+    },
+    "concentracao": "",
+    "habilidades": [
+      {
+        "id": "9wzkns",
+        "nome": "canalizar divindade",
+        "max": 2,
+        "usados": 0,
+        "recarga": "longo"
+      },
+      {
+        "id": "i9w92v",
+        "nome": "clarão protetor",
+        "max": 3,
+        "usados": 0,
+        "recarga": "longo"
+      },
+      {
+        "id": "zpx83f",
+        "nome": "sorte",
+        "max": 3,
+        "usados": 0,
+        "recarga": "longo"
+      },
+      {
+        "id": "egcdnv",
+        "nome": "mãos curativa",
+        "max": 1,
+        "usados": 0,
+        "recarga": "longo"
+      },
+      {
+        "id": "5enmn2",
+        "nome": "bola de fogo",
+        "max": 2,
+        "usados": 0,
+        "recarga": "longo"
+      }
     ],
-    "magiasPreparadas": [],
+    "magiasConhecidas": [
+      "guidance",
+      "bless",
+      "command",
+      "spare-the-dying",
+      "resistance",
+      "thaumaturgy",
+      "healing-word",
+      "guiding-bolt",
+      "spiritual-weapon",
+      "hold-person",
+      "lesser-restoration",
+      "zone-of-truth",
+      "spirit-guardians",
+      "sacred-flame",
+      "light",
+      "cure-wounds",
+      "detect-evil-and-good",
+      "shield-of-faith",
+      "bane",
+      "aid",
+      "prayer-of-healing",
+      "remove-curse",
+      "revivify",
+      "mass-healing-word",
+      "daylight",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "protection-from-evil-and-good",
+      "locate-object",
+      "silence",
+      "clairvoyance",
+      "bestow-curse",
+      "beacon-of-hope"
+    ],
+    "magiasPreparadas": [
+      "bless",
+      "healing-word",
+      "spirit-guardians",
+      "shield-of-faith",
+      "aid",
+      "prayer-of-healing",
+      "guiding-bolt"
+    ],
     "mortes": {
       "sucessos": 0,
       "falhas": 0
     },
     "ataques": [],
     "moedas": {
-      "pc": 0,
+      "pc": 5,
       "pp": 0,
       "pe": 0,
-      "po": 0,
+      "po": 4,
       "pl": 0
     },
     "idiomas": "",
-    "equipamento": "",
+    "equipamento": "pacote de aventureiro, escudo com símbolo sagrado, conjuntos roupas de frio, cimotarra, aljava",
     "magias": "",
     "caracteristicas": "",
     "personalidade": "",
@@ -60,54 +157,51 @@
     "vinculos": "",
     "defeitos": "",
     "historia": "",
-    "dono": "j1",
-    "id": "f3fd17091e06",
-    "criadoEm": "2026-11-14T18:49:28.319Z",
-    "atualizadoEm": "2026-11-23T23:55:07.955Z",
-    "dvTipo": 8,
-    "dvTotal": 5,
-    "dvAtuais": 5,
-    "concentracao": "",
-    "exaustao": 0,
-    "condicoes": [],
-    "imagem": "/api/imagens/36beb9db8824a5ad.webp",
-    "habilidades": [
-      {
-        "id": "qix2wa",
-        "nome": "Pontos de KI",
-        "max": 5,
-        "usados": 0,
-        "recarga": "curto"
-      }
-    ]
+    "dono": "j4",
+    "id": "042d33df192e",
+    "criadoEm": "2026-11-29T12:33:44.889Z",
+    "atualizadoEm": "2026-12-06T12:43:24.287Z",
+    "imagem": "/api/imagens/dffd2611a304c6d0.jpg"
   },
   {
-    "nome": "Teste",
-    "classe": "",
-    "nivel": 1,
-    "raca": "",
+    "nome": "Torva",
+    "classe": "Barbaro",
+    "nivel": 5,
+    "raca": "Humano",
     "antecedente": "",
     "alinhamento": "",
-    "xp": 0,
+    "xp": 69,
     "atributos": {
-      "for": 10,
-      "des": 10,
-      "con": 10,
+      "for": 18,
+      "des": 12,
+      "con": 17,
       "int": 10,
-      "sab": 10,
+      "sab": 14,
       "car": 10
     },
-    "resistencias": {},
-    "pericias": {
-      "acrobacia": 2
+    "resistencias": {
+      "for": true,
+      "con": true
     },
-    "ca": 10,
-    "deslocamento": "9 m",
-    "pvMax": 10,
-    "pvAtual": 10,
+    "pericias": {
+      "percepcao": 1,
+      "intimidacao": 1,
+      "prestidigitacao": 1,
+      "furtividade": 1
+    },
+    "ca": 14,
+    "deslocamento": "12 m",
+    "pvMax": 50,
+    "pvAtual": 50,
     "pvTemp": 0,
-    "dadosVida": "1d8",
+    "dadosVida": "5d12",
+    "dvTipo": 12,
+    "dvTotal": 5,
+    "dvAtuais": 0,
     "inspiracao": false,
+    "espacos": {},
+    "concentracao": "",
+    "habilidades": [],
     "magiasConhecidas": [],
     "magiasPreparadas": [],
     "mortes": {
@@ -116,10 +210,10 @@
     },
     "ataques": [],
     "moedas": {
-      "pc": 0,
+      "pc": 7,
       "pp": 0,
       "pe": 0,
-      "po": 0,
+      "po": 1,
       "pl": 0
     },
     "idiomas": "",
@@ -132,52 +226,149 @@
     "defeitos": "",
     "historia": "",
     "dono": "j2",
-    "id": "1c16101d3266",
-    "criadoEm": "2026-11-14T19:02:58.013Z",
-    "atualizadoEm": "2026-11-23T23:29:36.386Z"
+    "id": "4d4a2b94f01f",
+    "criadoEm": "2026-11-29T12:34:03.258Z",
+    "atualizadoEm": "2026-11-29T17:12:56.531Z",
+    "imagem": "/api/imagens/2fd577d676b528c1.webp"
   },
   {
-    "nome": "Novo personagem",
-    "dono": "",
-    "classe": "Druida",
+    "nome": "Eduardi- Edi",
+    "classe": "Paladino",
     "nivel": 5,
-    "raca": "",
-    "antecedente": "",
+    "raca": "Humano Variante ",
+    "antecedente": "Acólico",
     "alinhamento": "",
     "xp": 0,
     "atributos": {
-      "for": 10,
+      "for": 14,
       "des": 10,
-      "con": 10,
-      "int": 10,
-      "sab": 10,
-      "car": 10
+      "con": 14,
+      "int": 8,
+      "sab": 12,
+      "car": 17
     },
-    "resistencias": {},
-    "pericias": {},
-    "ca": 10,
+    "resistencias": {
+      "car": true,
+      "sab": false,
+      "for": true
+    },
+    "pericias": {
+      "atletismo": 1,
+      "persuasao": 1,
+      "intimidacao": 1,
+      "religiao": 1,
+      "intuicao": 1,
+      "percepcao": 1
+    },
+    "ca": 18,
     "deslocamento": "9 m",
-    "pvMax": 10,
-    "pvAtual": 10,
-    "pvTemp": 0,
-    "dadosVida": "1d8",
-    "dvTipo": 8,
-    "dvTotal": 1,
-    "dvAtuais": 1,
-    "inspiracao": false,
-    "condicoes": [],
-    "exaustao": 0,
+    "pvMax": 45,
+    "pvAtual": 45,
+    "pvTemp": 8,
+    "dadosVida": "3d10",
+    "dvTipo": 10,
+    "dvTotal": 3,
+    "dvAtuais": 0,
+    "inspiracao": true,
     "espacos": {
       "1": {
         "max": 4,
         "usados": 0
       },
       "2": {
+        "max": 2,
+        "usados": 0
+      }
+    },
+    "concentracao": "",
+    "habilidades": [],
+    "magiasConhecidas": [],
+    "magiasPreparadas": [],
+    "mortes": {
+      "sucessos": 0,
+      "falhas": 0
+    },
+    "ataques": [
+      {
+        "nome": "lança de sangue",
+        "bonus": 8,
+        "dano": "1d10 + 2 magico"
+      }
+    ],
+    "moedas": {
+      "pc": 0,
+      "pp": 65,
+      "pe": 0,
+      "po": 18,
+      "pl": 0
+    },
+    "idiomas": "",
+    "equipamento": "",
+    "magias": "",
+    "caracteristicas": "",
+    "personalidade": "",
+    "ideais": "",
+    "vinculos": "",
+    "defeitos": "",
+    "historia": "",
+    "dono": "j3",
+    "id": "827e62f6b7d1",
+    "criadoEm": "2026-11-29T12:34:49.378Z",
+    "atualizadoEm": "2026-11-29T17:27:30.894Z",
+    "imagem": "/api/imagens/11c82e7429ee944c.jpg"
+  },
+  {
+    "nome": "Sage",
+    "classe": "Druida",
+    "nivel": 6,
+    "raca": "Trans",
+    "antecedente": "Herói do Povo",
+    "alinhamento": "C/B",
+    "xp": 0,
+    "atributos": {
+      "for": 8,
+      "des": 12,
+      "con": 14,
+      "int": 14,
+      "sab": 18,
+      "car": 12
+    },
+    "resistencias": {
+      "int": true,
+      "sab": true,
+      "con": false
+    },
+    "pericias": {
+      "intuicao": 0,
+      "persuasao": 1,
+      "atletismo": 0,
+      "adestrar": 1,
+      "sobrevivencia": 1,
+      "natureza": 1,
+      "enganacao": 1,
+      "arcanismo": 1
+    },
+    "ca": 13,
+    "deslocamento": "9 m",
+    "pvMax": 48,
+    "pvAtual": 48,
+    "pvTemp": 0,
+    "dadosVida": "6d8",
+    "dvTipo": 8,
+    "dvTotal": 6,
+    "dvAtuais": 6,
+    "inspiracao": true,
+    "espacos": {
+      "1": {
+        "max": 4,
+        "usados": 1
+      },
+      "2": {
         "max": 3,
         "usados": 0
       },
       "3": {
-        "max": 2,
+        "max": 3,
         "usados": 0
       },
       "4": {
@@ -206,9 +397,40 @@
       }
     },
     "concentracao": "",
-    "habilidades": [],
-    "magiasConhecidas": [],
-    "magiasPreparadas": [],
+    "habilidades": [
+      {
+        "id": "nrudjx",
+        "nome": "Forma Animal",
+        "max": 2,
+        "usados": 1,
+        "recarga": "curto"
+      },
+      {
+        "id": "hfg9vn",
+        "nome": "Passo Nebuloso",
+        "max": 1,
+        "usados": 0,
+        "recarga": "longo"
+      },
+      {
+        "id": "3onj3k",
+        "nome": "Disfarçar",
+        "max": 1,
+        "usados": 1,
+        "recarga": "longo"
+      }
+    ],
+    "magiasConhecidas": [
+      "guidance",
+      "produce-flame",
+      "druidcraft",
+      "bless",
+      "misty-step"
+    ],
+    "magiasPreparadas": [
+      "bless",
+      "misty-step"
+    ],
     "mortes": {
       "sucessos": 0,
       "falhas": 0
@@ -218,20 +440,21 @@
       "pc": 0,
       "pp": 0,
       "pe": 0,
-      "po": 0,
+      "po": 28,
       "pl": 0
     },
-    "idiomas": "",
-    "equipamento": "",
+    "idiomas": "Comum - Élfico - Anão - Druídico\n\nArmadura leve e Media - Escudos\nKit de Herbalismo\nKit de Costureiro ",
+    "equipamento": "Kit de  herbalista - Kit de Costureiro \nFoco Druídico\nEstaca de madeira \n",
     "magias": "",
-    "caracteristicas": "",
+    "caracteristicas": "Talento: Tocado pela Fadas\nTransexualíssimo\n",
     "personalidade": "",
     "ideais": "",
     "vinculos": "",
     "defeitos": "",
     "historia": "",
-    "id": "fe133a593360",
-    "criadoEm": "2026-11-23T22:46:59.812Z",
-    "atualizadoEm": "2026-11-23T22:50:58.684Z"
+    "dono": "j1",
+    "id": "594d06536b18",
+    "criadoEm": "2026-12-02T22:37:37.120Z",
+    "atualizadoEm": "2026-12-13T17:56:21.743Z"
   }
 ]

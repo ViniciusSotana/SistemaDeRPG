@@ -1,66 +1,6 @@
 {
   "rodada": 1,
-  "turno": 2,
-  "mostrar": true,
-  "combatentes": [
-    {
-      "id": "4zpln3v3",
-      "nome": "Lobo 1",
-      "tipo": "npc",
-      "bonus": 13,
-      "iniciativa": 19,
-      "pv": 124,
-      "pvMax": 124,
-      "ca": "12",
-      "condicoes": ""
-    },
-    {
-      "id": "w18k0vum",
-      "nome": "Lobo 2",
-      "tipo": "npc",
-      "bonus": 13,
-      "iniciativa": 19,
-      "pv": 74,
-      "pvMax": 124,
-      "ca": "12",
-      "condicoes": ""
-    },
-    {
-      "id": "m5i82iie",
-      "nome": "Benigno ",
-      "tipo": "pj",
-      "bonus": 5,
-      "iniciativa": 9,
-      "pv": 33,
-      "pvMax": 33,
-      "ca": 19,
-      "condicoes": "",
-      "fichaId": "f3fd17091e06",
-      "estados": []
-    },
-    {
-      "id": "xnlv3guk",
-      "nome": "Ismark Kolyanovich",
-      "tipo": "npc",
-      "bonus": 0,
-      "iniciativa": 8,
-      "pv": 58,
-      "pvMax": 58,
-      "ca": 17,
-      "condicoes": ""
-    },
-    {
-      "id": "uw84oypr",
-      "nome": "Edi",
-      "tipo": "pj",
-      "bonus": 0,
-      "iniciativa": 3,
-      "pv": 10,
-      "pvMax": 10,
-      "ca": 10,
-      "condicoes": "",
-      "fichaId": "8f3344107779",
-      "estados": []
-    }
-  ]
+  "turno": 0,
+  "mostrar": false,
+  "combatentes": []
 }

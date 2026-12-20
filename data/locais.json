@@ -876,11 +876,11 @@
     "geral": true,
     "descricao": "Vilarejo isolado nas montanhas do oeste, cercado por muros de pedra. Acima dele, uma abadia antiga se agarra ao penhasco.",
     "segredo": "Capítulo 8. O burgomestre Dmitri só abre o portão para quem provar boas intenções.",
-    "visivel": false,
+    "visivel": true,
     "fonte": "Maldição de Strahd",
     "id": "9ff1ce5d335c",
     "criadoEm": "2026-11-14T16:36:50.787Z",
-    "atualizadoEm": "2026-11-14T16:36:50.787Z"
+    "atualizadoEm": "2026-11-29T04:28:47.754Z"
   },
   {
     "ref": "cos-locais-juncao-da-estrada",
@@ -918,11 +918,11 @@
     "geral": false,
     "descricao": "Cabanas humildes de madeira espalhadas na névoa, entre árvores plantadas para lenha.",
     "segredo": "A casa do burgomestre é a maior. Os moradores nunca saem por medo dos lobos.",
-    "visivel": false,
+    "visivel": true,
     "fonte": "Maldição de Strahd",
     "id": "15175c5e37d6",
     "criadoEm": "2026-11-14T16:36:50.787Z",
-    "atualizadoEm": "2026-11-14T16:36:50.787Z"
+    "atualizadoEm": "2026-11-29T04:29:16.637Z"
   },
   {
     "ref": "cos-locais-piscina-e-santuario",
@@ -932,11 +932,11 @@
     "geral": false,
     "descricao": "Piscina que brilha mesmo sob o céu cinzento, ao lado de um velho santuário de pedra.",
     "segredo": "Santuário do Anjo Branco. Se Ireena chegar aqui, Sergei pode aparecer e chamá-la (possível desfecho dela).",
-    "visivel": false,
+    "visivel": true,
     "fonte": "Maldição de Strahd",
     "id": "41e5a23fad9e",
     "criadoEm": "2026-11-14T16:36:50.787Z",
-    "atualizadoEm": "2026-11-14T16:36:50.787Z"
+    "atualizadoEm": "2026-11-29T04:29:32.730Z"
   },
   {
     "ref": "cos-locais-estrada-em-espiral",
